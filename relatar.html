@@ -1,7 +1,7 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Relatar o tempo</title><link rel="stylesheet" href="style.css"><script src="senha.js"></script></head>
-<body><main><h1>Relatar o tempo onde estou</h1>
+<body><main><section class="card"><h1>Relatar o tempo onde estou</h1>
 <p>Vocabulário fechado, do jeito que você fala. Salvar gera um arquivo JSON:
 commite em <code>relatos/</code> e o próximo workflow ingere como relato oficial.
 Palpite é só nota, nunca pontua. Chuvisco intermitente não conta como chuva.</p>
@@ -20,7 +20,7 @@ Palpite é só nota, nunca pontua. Chuvisco intermitente não conta como chuva.<
 <label>Palpite (opcional, só nota) <input name="guess" placeholder="Ex.: não chove ao meio-dia"></label>
 <label>Nota <input name="note"></label>
 <button>Baixar relato JSON</button></form>
-<p><a href="index.html">Voltar</a></p></main>
+<div class="acoes"><a class="sec" href="index.html">← Voltar</a></div></section></main>
 <script>
 document.getElementById("f").onsubmit=e=>{e.preventDefault();
  const v=Object.fromEntries(new FormData(e.target));

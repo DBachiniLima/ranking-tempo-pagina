@@ -2,14 +2,27 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ranking do tempo — Nova Friburgo</title><link rel="stylesheet" href="style.css"><script src="senha.js"></script></head>
 <body><main>
-<section id="agora"></section>
-<div id="alerta"></div>
-<div role="tablist"><button data-place="centro">Centro</button>
-<button data-place="conquista">Conquista</button></div>
-<p id="dia"></p>
-<h2>Próximas horas (consenso ponderado v1 provisória)</h2><section id="horas"></section>
-<h2>Placar oficial (só contra o relato)</h2><section id="placar"></section>
-<h2>INMET e CPTEC (município inteiro, separados)</h2><section id="nacionais"></section>
-<p><a href="ajustes.html">Ajustes de sensibilidade</a> · <a href="relatar.html">Relatar o tempo</a></p>
-<p class="nota">Página pública gerada de hora em hora; sem texto de relato e sem token.</p>
+<div class="top"><h1>Ranking do tempo</h1><div class="when" id="when"></div></div>
+<section class="card">
+ <div class="seg" role="tablist">
+  <button data-place="centro" class="on">Centro</button>
+  <button data-place="conquista">Conquista</button>
+ </div>
+ <div id="agora"></div>
+ <div id="alerta"></div>
+ <div class="horas" id="horas"></div>
+ <p class="dia" id="dia"></p>
+</section>
+<section class="melhores" id="melhores"></section>
+<nav class="tabs">
+ <button data-tab="ranking" class="on">Ranking</button>
+ <button data-tab="evolucao">Evolução</button>
+ <button data-tab="relatos">Relatos</button>
+</nav>
+<section class="card" id="painel"></section>
+<div class="acoes">
+ <a href="relatar.html">Relatar o tempo onde estou</a>
+ <a class="sec" href="ajustes.html">Ajustes</a>
+</div>
+<p class="nota" id="rodape"></p>
 </main><script src="app.js"></script></body></html>

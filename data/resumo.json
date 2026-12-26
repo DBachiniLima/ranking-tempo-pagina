@@ -1,1 +1,1116 @@
-{"gerado_em":null,"lugares":{"centro":[],"conquista":[]},"placar":[],"settings":{}}
+{
+ "gerado_em": "2026-12-25T21:00:00-03:00",
+ "versao_consenso": "v1 provisória (25/12/2026)",
+ "lugares": {
+  "centro": {
+   "agora": {
+    "target_at": "2026-12-25T21:00:00-03:00",
+    "temperatura_c": 24.0,
+    "chuva_suporte": 0.42,
+    "chuva_afirmada": false,
+    "chuva_divergencia": true,
+    "chuva_rotulo": "sem chuva",
+    "ceu_categoria": 2,
+    "fontes": [
+     "ecmwf",
+     "gem",
+     "gfs",
+     "icon",
+     "yr.no"
+    ]
+   },
+   "horas": [
+    {
+     "target_at": "2026-12-25T21:00:00-03:00",
+     "temperatura_c": 24.0,
+     "chuva_suporte": 0.42,
+     "chuva_afirmada": false,
+     "chuva_divergencia": true,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-25T22:00:00-03:00",
+     "temperatura_c": 23.6,
+     "chuva_suporte": 0.45,
+     "chuva_afirmada": false,
+     "chuva_divergencia": true,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-25T23:00:00-03:00",
+     "temperatura_c": 23.2,
+     "chuva_suporte": 0.48,
+     "chuva_afirmada": false,
+     "chuva_divergencia": true,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T00:00:00-03:00",
+     "temperatura_c": 22.8,
+     "chuva_suporte": 0.51,
+     "chuva_afirmada": true,
+     "chuva_divergencia": true,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T01:00:00-03:00",
+     "temperatura_c": 22.4,
+     "chuva_suporte": 0.54,
+     "chuva_afirmada": true,
+     "chuva_divergencia": true,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T02:00:00-03:00",
+     "temperatura_c": 22.0,
+     "chuva_suporte": 0.57,
+     "chuva_afirmada": true,
+     "chuva_divergencia": true,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T03:00:00-03:00",
+     "temperatura_c": 21.6,
+     "chuva_suporte": 0.6,
+     "chuva_afirmada": true,
+     "chuva_divergencia": true,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T04:00:00-03:00",
+     "temperatura_c": 21.2,
+     "chuva_suporte": 0.63,
+     "chuva_afirmada": true,
+     "chuva_divergencia": true,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T05:00:00-03:00",
+     "temperatura_c": 20.8,
+     "chuva_suporte": 0.66,
+     "chuva_afirmada": true,
+     "chuva_divergencia": false,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T06:00:00-03:00",
+     "temperatura_c": 20.4,
+     "chuva_suporte": 0.69,
+     "chuva_afirmada": true,
+     "chuva_divergencia": false,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T07:00:00-03:00",
+     "temperatura_c": 20.0,
+     "chuva_suporte": 0.72,
+     "chuva_afirmada": true,
+     "chuva_divergencia": false,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T08:00:00-03:00",
+     "temperatura_c": 20.8,
+     "chuva_suporte": 0.75,
+     "chuva_afirmada": true,
+     "chuva_divergencia": false,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T09:00:00-03:00",
+     "temperatura_c": 20.4,
+     "chuva_suporte": 0.78,
+     "chuva_afirmada": true,
+     "chuva_divergencia": false,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T10:00:00-03:00",
+     "temperatura_c": 20.0,
+     "chuva_suporte": 0.81,
+     "chuva_afirmada": true,
+     "chuva_divergencia": false,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T11:00:00-03:00",
+     "temperatura_c": 19.6,
+     "chuva_suporte": 0.84,
+     "chuva_afirmada": true,
+     "chuva_divergencia": false,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T12:00:00-03:00",
+     "temperatura_c": 19.2,
+     "chuva_suporte": 0.87,
+     "chuva_afirmada": true,
+     "chuva_divergencia": false,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T13:00:00-03:00",
+     "temperatura_c": 18.8,
+     "chuva_suporte": 0.9,
+     "chuva_afirmada": true,
+     "chuva_divergencia": false,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T14:00:00-03:00",
+     "temperatura_c": 18.4,
+     "chuva_suporte": 0.92,
+     "chuva_afirmada": true,
+     "chuva_divergencia": false,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T15:00:00-03:00",
+     "temperatura_c": 18.0,
+     "chuva_suporte": 0.92,
+     "chuva_afirmada": true,
+     "chuva_divergencia": false,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T16:00:00-03:00",
+     "temperatura_c": 17.6,
+     "chuva_suporte": 0.92,
+     "chuva_afirmada": true,
+     "chuva_divergencia": false,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T17:00:00-03:00",
+     "temperatura_c": 17.2,
+     "chuva_suporte": 0.92,
+     "chuva_afirmada": true,
+     "chuva_divergencia": false,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T18:00:00-03:00",
+     "temperatura_c": 16.8,
+     "chuva_suporte": 0.92,
+     "chuva_afirmada": true,
+     "chuva_divergencia": false,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T19:00:00-03:00",
+     "temperatura_c": 16.4,
+     "chuva_suporte": 0.92,
+     "chuva_afirmada": true,
+     "chuva_divergencia": false,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T20:00:00-03:00",
+     "temperatura_c": 16.0,
+     "chuva_suporte": 0.92,
+     "chuva_afirmada": true,
+     "chuva_divergencia": false,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    }
+   ],
+   "min_hoje": 20,
+   "max_hoje": 29,
+   "nuvens_pct": 78,
+   "coletado_em": "2026-12-25T21:00:00-03:00",
+   "previsao_do_dia": "Chuva fraca à noite. Calça leve e guarda-chuva."
+  },
+  "conquista": {
+   "agora": {
+    "target_at": "2026-12-25T21:00:00-03:00",
+    "temperatura_c": 22.0,
+    "chuva_suporte": 0.38,
+    "chuva_afirmada": false,
+    "chuva_divergencia": true,
+    "chuva_rotulo": "sem chuva",
+    "ceu_categoria": 2,
+    "fontes": [
+     "ecmwf",
+     "gem",
+     "gfs",
+     "icon",
+     "yr.no"
+    ]
+   },
+   "horas": [
+    {
+     "target_at": "2026-12-25T21:00:00-03:00",
+     "temperatura_c": 22.0,
+     "chuva_suporte": 0.38,
+     "chuva_afirmada": false,
+     "chuva_divergencia": true,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-25T22:00:00-03:00",
+     "temperatura_c": 21.6,
+     "chuva_suporte": 0.41,
+     "chuva_afirmada": false,
+     "chuva_divergencia": true,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-25T23:00:00-03:00",
+     "temperatura_c": 21.2,
+     "chuva_suporte": 0.44,
+     "chuva_afirmada": false,
+     "chuva_divergencia": true,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T00:00:00-03:00",
+     "temperatura_c": 20.8,
+     "chuva_suporte": 0.47,
+     "chuva_afirmada": false,
+     "chuva_divergencia": true,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T01:00:00-03:00",
+     "temperatura_c": 20.4,
+     "chuva_suporte": 0.5,
+     "chuva_afirmada": false,
+     "chuva_divergencia": true,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T02:00:00-03:00",
+     "temperatura_c": 20.0,
+     "chuva_suporte": 0.53,
+     "chuva_afirmada": true,
+     "chuva_divergencia": true,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T03:00:00-03:00",
+     "temperatura_c": 19.6,
+     "chuva_suporte": 0.56,
+     "chuva_afirmada": true,
+     "chuva_divergencia": true,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T04:00:00-03:00",
+     "temperatura_c": 19.2,
+     "chuva_suporte": 0.59,
+     "chuva_afirmada": true,
+     "chuva_divergencia": true,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T05:00:00-03:00",
+     "temperatura_c": 18.8,
+     "chuva_suporte": 0.62,
+     "chuva_afirmada": true,
+     "chuva_divergencia": true,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T06:00:00-03:00",
+     "temperatura_c": 18.4,
+     "chuva_suporte": 0.65,
+     "chuva_afirmada": true,
+     "chuva_divergencia": true,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T07:00:00-03:00",
+     "temperatura_c": 18.0,
+     "chuva_suporte": 0.68,
+     "chuva_afirmada": true,
+     "chuva_divergencia": false,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T08:00:00-03:00",
+     "temperatura_c": 18.8,
+     "chuva_suporte": 0.71,
+     "chuva_afirmada": true,
+     "chuva_divergencia": false,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T09:00:00-03:00",
+     "temperatura_c": 18.4,
+     "chuva_suporte": 0.74,
+     "chuva_afirmada": true,
+     "chuva_divergencia": false,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T10:00:00-03:00",
+     "temperatura_c": 18.0,
+     "chuva_suporte": 0.77,
+     "chuva_afirmada": true,
+     "chuva_divergencia": false,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T11:00:00-03:00",
+     "temperatura_c": 17.6,
+     "chuva_suporte": 0.8,
+     "chuva_afirmada": true,
+     "chuva_divergencia": false,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T12:00:00-03:00",
+     "temperatura_c": 17.2,
+     "chuva_suporte": 0.83,
+     "chuva_afirmada": true,
+     "chuva_divergencia": false,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T13:00:00-03:00",
+     "temperatura_c": 16.8,
+     "chuva_suporte": 0.86,
+     "chuva_afirmada": true,
+     "chuva_divergencia": false,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T14:00:00-03:00",
+     "temperatura_c": 16.4,
+     "chuva_suporte": 0.89,
+     "chuva_afirmada": true,
+     "chuva_divergencia": false,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T15:00:00-03:00",
+     "temperatura_c": 16.0,
+     "chuva_suporte": 0.92,
+     "chuva_afirmada": true,
+     "chuva_divergencia": false,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T16:00:00-03:00",
+     "temperatura_c": 15.6,
+     "chuva_suporte": 0.92,
+     "chuva_afirmada": true,
+     "chuva_divergencia": false,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T17:00:00-03:00",
+     "temperatura_c": 15.2,
+     "chuva_suporte": 0.92,
+     "chuva_afirmada": true,
+     "chuva_divergencia": false,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T18:00:00-03:00",
+     "temperatura_c": 14.8,
+     "chuva_suporte": 0.92,
+     "chuva_afirmada": true,
+     "chuva_divergencia": false,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T19:00:00-03:00",
+     "temperatura_c": 14.4,
+     "chuva_suporte": 0.92,
+     "chuva_afirmada": true,
+     "chuva_divergencia": false,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    },
+    {
+     "target_at": "2026-12-26T20:00:00-03:00",
+     "temperatura_c": 14.0,
+     "chuva_suporte": 0.92,
+     "chuva_afirmada": true,
+     "chuva_divergencia": false,
+     "chuva_rotulo": "sem chuva",
+     "ceu_categoria": 2,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon",
+      "yr.no"
+     ]
+    }
+   ],
+   "min_hoje": 19,
+   "max_hoje": 27,
+   "nuvens_pct": 72,
+   "coletado_em": "2026-12-25T21:00:00-03:00",
+   "previsao_do_dia": "Nublado, chuva no fim do dia. Guarda-chuva por precaução."
+  }
+ },
+ "placar_oficial": {
+  "centro": {
+   "geral": {
+    "weather.com": {
+     "points": 176.3,
+     "total": 246,
+     "n": 123,
+     "nota": 0.7166666666666667,
+     "amostra_pequena": false,
+     "comparavel": true
+    },
+    "yr.no": {
+     "points": 171.0,
+     "total": 246,
+     "n": 130,
+     "nota": 0.6951219512195121,
+     "amostra_pequena": false,
+     "comparavel": true
+    },
+    "icon": {
+     "points": 168.5,
+     "total": 246,
+     "n": 140,
+     "nota": 0.6849593495934959,
+     "amostra_pequena": false,
+     "comparavel": true
+    },
+    "ecmwf": {
+     "points": 160.7,
+     "total": 246,
+     "n": 140,
+     "nota": 0.6532520325203252,
+     "amostra_pequena": false,
+     "comparavel": true
+    },
+    "gem": {
+     "points": 159.5,
+     "total": 246,
+     "n": 140,
+     "nota": 0.6483739837398373,
+     "amostra_pequena": false,
+     "comparavel": true
+    },
+    "gfs": {
+     "points": 155.0,
+     "total": 246,
+     "n": 140,
+     "nota": 0.6300813008130082,
+     "amostra_pequena": false,
+     "comparavel": true
+    }
+   },
+   "sensacao": {
+    "weather.com": {
+     "points": 84.624,
+     "total": 123.0,
+     "n": 61,
+     "nota": 0.688,
+     "amostra_pequena": false,
+     "comparavel": true
+    },
+    "yr.no": {
+     "points": 82.08,
+     "total": 123.0,
+     "n": 65,
+     "nota": 0.6673170731707317,
+     "amostra_pequena": false,
+     "comparavel": true
+    },
+    "icon": {
+     "points": 80.88,
+     "total": 123.0,
+     "n": 70,
+     "nota": 0.657560975609756,
+     "amostra_pequena": false,
+     "comparavel": true
+    },
+    "ecmwf": {
+     "points": 77.136,
+     "total": 123.0,
+     "n": 70,
+     "nota": 0.6271219512195122,
+     "amostra_pequena": false,
+     "comparavel": true
+    },
+    "gem": {
+     "points": 76.56,
+     "total": 123.0,
+     "n": 70,
+     "nota": 0.6224390243902439,
+     "amostra_pequena": false,
+     "comparavel": true
+    },
+    "gfs": {
+     "points": 74.39999999999999,
+     "total": 123.0,
+     "n": 70,
+     "nota": 0.6048780487804878,
+     "amostra_pequena": false,
+     "comparavel": true
+    }
+   },
+   "chuva": {
+    "weather.com": {
+     "points": 91.67600000000002,
+     "total": 123.0,
+     "n": 61,
+     "nota": 0.7453333333333335,
+     "amostra_pequena": false,
+     "comparavel": true
+    },
+    "yr.no": {
+     "points": 88.92,
+     "total": 123.0,
+     "n": 65,
+     "nota": 0.7229268292682927,
+     "amostra_pequena": false,
+     "comparavel": true
+    },
+    "icon": {
+     "points": 87.62,
+     "total": 123.0,
+     "n": 70,
+     "nota": 0.7123577235772358,
+     "amostra_pequena": false,
+     "comparavel": true
+    },
+    "ecmwf": {
+     "points": 83.564,
+     "total": 123.0,
+     "n": 70,
+     "nota": 0.6793821138211381,
+     "amostra_pequena": false,
+     "comparavel": true
+    },
+    "gem": {
+     "points": 82.94,
+     "total": 123.0,
+     "n": 70,
+     "nota": 0.6743089430894309,
+     "amostra_pequena": false,
+     "comparavel": true
+    },
+    "gfs": {
+     "points": 80.60000000000001,
+     "total": 123.0,
+     "n": 70,
+     "nota": 0.6552845528455286,
+     "amostra_pequena": false,
+     "comparavel": true
+    }
+   }
+  },
+  "conquista": {
+   "geral": {
+    "yr.no": {
+     "points": 88.0,
+     "total": 120,
+     "n": 60,
+     "nota": 0.7333333333333333,
+     "amostra_pequena": false,
+     "comparavel": true
+    },
+    "ecmwf": {
+     "points": 84.0,
+     "total": 120,
+     "n": 60,
+     "nota": 0.7,
+     "amostra_pequena": false,
+     "comparavel": true
+    },
+    "icon": {
+     "points": 82.0,
+     "total": 120,
+     "n": 60,
+     "nota": 0.6833333333333333,
+     "amostra_pequena": false,
+     "comparavel": true
+    },
+    "gem": {
+     "points": 80.0,
+     "total": 120,
+     "n": 60,
+     "nota": 0.6666666666666666,
+     "amostra_pequena": false,
+     "comparavel": true
+    }
+   },
+   "sensacao": {
+    "yr.no": {
+     "points": 42.239999999999995,
+     "total": 60.0,
+     "n": 30,
+     "nota": 0.704,
+     "amostra_pequena": false,
+     "comparavel": true
+    },
+    "ecmwf": {
+     "points": 40.32,
+     "total": 60.0,
+     "n": 30,
+     "nota": 0.672,
+     "amostra_pequena": false,
+     "comparavel": true
+    },
+    "icon": {
+     "points": 39.36,
+     "total": 60.0,
+     "n": 30,
+     "nota": 0.656,
+     "amostra_pequena": false,
+     "comparavel": true
+    },
+    "gem": {
+     "points": 38.4,
+     "total": 60.0,
+     "n": 30,
+     "nota": 0.64,
+     "amostra_pequena": false,
+     "comparavel": true
+    }
+   },
+   "chuva": {
+    "yr.no": {
+     "points": 45.760000000000005,
+     "total": 60.0,
+     "n": 30,
+     "nota": 0.7626666666666667,
+     "amostra_pequena": false,
+     "comparavel": true
+    },
+    "ecmwf": {
+     "points": 43.68,
+     "total": 60.0,
+     "n": 30,
+     "nota": 0.728,
+     "amostra_pequena": false,
+     "comparavel": true
+    },
+    "icon": {
+     "points": 42.64,
+     "total": 60.0,
+     "n": 30,
+     "nota": 0.7106666666666667,
+     "amostra_pequena": false,
+     "comparavel": true
+    },
+    "gem": {
+     "points": 41.6,
+     "total": 60.0,
+     "n": 30,
+     "nota": 0.6933333333333334,
+     "amostra_pequena": false,
+     "comparavel": true
+    }
+   }
+  }
+ },
+ "alertas_contexto": [],
+ "nacionais": [
+  {
+   "source": "inmet",
+   "forecast_date": "2026-12-26",
+   "period": "tarde",
+   "condition": "Muitas nuvens com pancadas de chuva isoladas",
+   "min_c": 19,
+   "max_c": 29
+  },
+  {
+   "source": "cptec",
+   "forecast_date": "2026-12-26",
+   "period": "dia",
+   "condition": "Pancadas de chuva",
+   "min_c": 18,
+   "max_c": 28
+  }
+ ],
+ "relatos_contagem": [
+  {
+   "place": "centro",
+   "n": 73,
+   "ultimo": "2026-12-25T17:34:00-03:00"
+  },
+  {
+   "place": "conquista",
+   "n": 18,
+   "ultimo": "2026-12-23T17:00:00-03:00"
+  }
+ ],
+ "settings": {
+  "lugar_padrao": "centro"
+ }
+}
