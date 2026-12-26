@@ -1,6 +1,6 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ajustes</title><link rel="stylesheet" href="style.css?v=20261226n"><script src="senha.js"></script></head>
+<title>Ajustes</title><link rel="stylesheet" href="style.css?v=20261226o"><script src="senha.js"></script></head>
 <body><main><section class="card"><h1>Ajustes de sensibilidade</h1>
 <form id="f">
 <label>Frio até (°C) <input name="frio_ate" type="number" step="0.5" value="16"></label>
@@ -11,17 +11,28 @@
 <label>Suporte mínimo p/ afirmar chuva (0–1) <input name="afirmar_suporte_min" type="number" step="0.05" min="0" max="1" value="0.5"></label>
 <label>Divergência p/ precaução (0–1) <input name="precaucao_divergencia" type="number" step="0.05" min="0" max="1" value="0.35"></label>
 <label>Lugar padrão <select name="lugar_padrao"><option value="centro">Centro</option><option value="conquista">Conquista</option></select></label>
-<button>Baixar settings.json</button></form>
+<label>Roupa frio <input name="roupa_frio" value="calça e casaco"></label>
+<label>Roupa fresco <input name="roupa_fresco" value="calça e casaco leve"></label>
+<label>Roupa calça leve <input name="roupa_calca_leve" value="calça leve"></label>
+<label>Roupa quente <input name="roupa_quente" value="bermuda e roupa fresca"></label>
+<label>Roupa abafado <input name="roupa_abafado" value="roupa fresca"></label>
+<p class="nota" id="msg"></p><button>Guardar ajustes</button></form>
 <div class="acoes"><a class="sec" href="index.html">← Voltar</a></div></section></main>
 <script>
 fetch("data/resumo.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{const s=d.settings||{};
  const f={...(s.sensacao_faixas||{}),...(s.chuva_sensibilidade||{}),lugar_padrao:s.lugar_padrao};
+ for(const[k,v]of Object.entries(s.roupa_textos||{}))f["roupa_"+k]=v;
  for(const[k,v]of Object.entries(f)){const el=document.querySelector(`[name="${k}"]`);if(el&&v!=null)el.value=v}}).catch(()=>{});
-document.getElementById("f").onsubmit=e=>{e.preventDefault();
+document.getElementById("f").onsubmit=async e=>{e.preventDefault();
  const v=Object.fromEntries(new FormData(e.target));
  ["frio_ate","fresco_ate","calca_leve_ate","bermuda_limite","quente_ate","afirmar_suporte_min","precaucao_divergencia"]
  .forEach(k=>v[k]=Number(v[k]));
- const a=document.createElement("a");
- a.href=URL.createObjectURL(new Blob([JSON.stringify(v,null,1)],{type:"application/json"}));
- a.download="settings.json";a.click();};
+ v.roupa_textos={frio:v.roupa_frio,fresco:v.roupa_fresco,calca_leve:v.roupa_calca_leve,quente:v.roupa_quente,abafado:v.roupa_abafado};
+ for(const k of Object.keys(v))if(k.startsWith("roupa_")&&k!=="roupa_textos")delete v[k];
+ const msg=document.getElementById("msg");msg.textContent="Guardando ajustes…";
+ try{const r=await fetch("https://script.google.com/macros/s/AKfycbxafM0lpMDYUFulQYg3UkIfVtii56tWOyHPBAFEk1N8kjQhfZQu7FCSi1BoRBGOa8li/exec",
+  {method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({tipo:"settings",settings:v})});
+  const d=await r.json().catch(()=>({}));if(!r.ok||d.ok===false)throw new Error(d.error||r.status);
+  msg.textContent="Ajustes guardados. Eles entram na próxima atualização."}
+ catch(err){msg.textContent="Não consegui guardar os ajustes agora. Confira a conexão e tente de novo."}};
 </script></body></html>

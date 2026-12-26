@@ -1,4 +1,4 @@
-let data=null,place="centro",tab="ranking",fonte="consenso",detalheAberto=false;
+let data=null,place="centro",tab="agora",fonte="consenso",detalheAberto=false;
 let evo={dia:null,fonte:"icon",variavel:"temperatura",banda:"todas"},focal="weather.com";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -45,11 +45,11 @@ function render(){
  sel.innerHTML=disp.map(f=>`<option value="${esc(f)}" ${f===fonte?"selected":""}>${esc(nomeFonte(f))}</option>`).join("");
  const padrao=localStorage.getItem("fontePadrao")||"consenso";
  $("padrao").textContent=(fonte===padrao?"★":"☆")+" padrão";
- let a,horas,min,max,cond,detail;
- if(fonte==="consenso"){a=L.agora;horas=L.horas||[];min=L.min_hoje;max=L.max_hoje;
+ let a,horas,min,max,minP,maxP,cond,detail;
+ if(fonte==="consenso"){a=L.agora;horas=L.horas||[];min=L.min_hoje;max=L.max_hoje;minP=L.min_prevista;maxP=L.max_prevista;
   if(a){cond=a.chuva_afirmada?"chuva":ceuNome(a.ceu_categoria)+(a.chuva_divergencia?", fontes divergem na chuva":", sem chuva");
    detail=`suporte de chuva ${pct(a.chuva_suporte)} · ${L.nuvens_pct==null?"":Math.round(L.nuvens_pct)+"% de nuvens · "}estimativa do consenso (consulta)`}
- }else{const F=(L.fontes||{})[fonte]||{};a=F.agora;horas=F.horas||[];min=F.min_hoje;max=F.max_hoje;
+ }else{const F=(L.fontes||{})[fonte]||{};a=F.agora;horas=F.horas||[];min=F.min_hoje;max=F.max_hoje;minP=F.min_prevista;maxP=F.max_prevista;
   if(a){cond=condPt(a.condition)||ceuNome(a.cloud_cover_pct==null?null:a.cloud_cover_pct<30?0:a.cloud_cover_pct<70?1:2);
    detail=[a.rain_chance_pct!=null?Math.round(a.rain_chance_pct)+"% de chuva":null,
     a.rain_mm!=null?num(a.rain_mm)+" mm":null,
@@ -62,7 +62,7 @@ function render(){
   const chuva=fonte==="consenso"?a.chuva_afirmada:(a.rain_chance_pct>=50||a.rain_mm>=0.1);
   $("agora").innerHTML=`<div class="agora"><div class="temp">${Math.round(temp)}<small>°</small></div>
    <div class="side"><div class="cond">${icone(cond,chuva)} ${esc(cond)}</div>
-   <div class="minmax">mín <b>${min==null?"—":Math.round(min)+"°"}</b> · máx <b>${max==null?"—":Math.round(max)+"°"}</b> hoje</div>
+   <div class="minmax">apresentada hoje mín <b>${min==null?"—":Math.round(min)+"°"}</b> · máx <b>${max==null?"—":Math.round(max)+"°"}</b> · prevista mín ${minP==null?"—":Math.round(minP)+"°"} · máx ${maxP==null?"—":Math.round(maxP)+"°"}${fonte==="consenso"&&a.confianca?" · confiança "+a.confianca:""}</div>
    <div class="detail">${esc(detail||"")} · ${esc(nomeFonte(fonte))} · ${place==="centro"?"Centro":"Conquista"}</div></div></div>`;
   $("horas").innerHTML=horas.slice(0,6).map(h=>{const t=h.temperatura_c??h.temperature_c;
    const r=h.chuva_suporte!=null?pct(h.chuva_suporte):h.rain_chance_pct!=null?Math.round(h.rain_chance_pct)+"%":"—";
@@ -112,7 +112,7 @@ function renderRanking(){
   h+=`<h2>Confronto no mesmo relógio</h2><label class="sel-linha">Fonte focal
    <select id="focal">${focais.map(f=>`<option ${f===focal?"selected":""}>${esc(f)}</option>`).join("")}</select></label>`
    +Object.entries(cc).sort((x,y)=>(y[1].nota||0)-(x[1].nota||0)).map(([s,v],i)=>
-    `<div class="linha"><span>${i+1}. <span class="dot" style="background:${CORES_FONTE[s]||"#999"}"></span><b>${esc(NOMES[s]||s)}</b></span><span class="pts">${num(v.points)}/${Math.round(v.total)} pts · ${v.n}</span></div>`).join("");
+    `<div class="linha"><span>${i+1}. <span class="dot" style="background:${CORES_FONTE[s]||"#999"}"></span><b>${esc(NOMES[s]||s)}</b></span><span class="pts">${v.nota_antes==null?"":num(v.nota_antes,3)+" → "}${num(v.nota,3)} · ${num(v.points)}/${Math.round(v.total)} pts · ${v.n} avaliações${v.cobertura_fatia==null?"":" · cobertura da fatia "+pct(v.cobertura_fatia)}</span></div>`).join("");
  }
  const est=((data.estratos_hora_do_dia||{})[place]||{});
  for(const campo of["sensacao","chuva"]){const ent=Object.entries(est[campo]||{})
@@ -128,13 +128,17 @@ function renderRanking(){
    <span class="pts">${num(v.nota,3)} → ${num(v.nota_ajustada,3)} · ${v.n}</span></div>`}).join("");
  const longo=Object.entries(data.longo_prazo||{}).filter(([k])=>k.split("|")[0]===place);
  if(longo.length){h+=`<h2>Longo prazo</h2>`;
-  for(const banda of BANDAS.slice(4))for(const campo of["sensacao","chuva"]){
+  for(const banda of BANDAS.slice(4))for(const campo of["geral","sensacao","chuva"]){
    const ent=longo.filter(([k])=>k.split("|")[1]===campo&&k.split("|")[2]===banda)
     .sort((x,y)=>(y[1].nota||0)-(x[1].nota||0));
-   if(ent.length)h+=`<h3>${banda} · ${campo==="chuva"?"chuva":"sensação"}</h3>`+ent.map(([k,v])=>
+   if(ent.length)h+=`<h3>${banda} · ${campo==="chuva"?"chuva":campo==="geral"?"geral":"sensação"}</h3>`+ent.map(([k,v])=>
     `<div class="linha"><span><b>${esc(k.split("|")[3])}</b>${v.acumulando?' <span class="nota">acumulando</span>':""}</span>
-     <span class="pts">${num(v.points)}/${Math.round(v.total)} pts · ${v.n}</span></div>`).join("");
+     <span class="pts">${v.nota_antes==null?"":num(v.nota_antes,3)+" → "}${num(v.nota,3)} · ${num(v.points)}/${Math.round(v.total)} pts · ${v.n} avaliações${v.cobertura_fatia==null?"":" · cobertura da fatia "+pct(v.cobertura_fatia)}</span></div>`).join("");
   }}
+ const ves=(data.comparacao_vespera||{})[place]||{};
+ if(Object.keys(ves).length)h+=`<h2>Comparação da véspera · mín/máx</h2>`+Object.entries(ves).map(([s2,v])=>
+  `<div class="linha"><span><span class="dot" style="background:${CORES_FONTE[s2]||"#999"}"></span><b>${esc(NOMES[s2]||s2)}</b></span>
+   <span class="pts">prevista ${v.prevista_min==null?"—":Math.round(v.prevista_min)+"°"}/${v.prevista_max==null?"—":Math.round(v.prevista_max)+"°"} · apresentada ${v.apresentada_min==null?"—":Math.round(v.apresentada_min)+"°"}/${v.apresentada_max==null?"—":Math.round(v.apresentada_max)+"°"}</span></div>`).join("");
  for(const fonteN of["inmet","cptec"]){const nac=(data.nacionais||[]).filter(n=>n.source===fonteN).slice(-12);
   if(nac.length)h+=`<h2>${fonteN.toUpperCase()} · município inteiro</h2>`+nac.map(n=>
    `<div class="linha"><span>${esc(n.forecast_date)} ${esc(n.period||"")}<br><span class="nota">${esc(condPt(n.condition)||"")}</span></span>
@@ -146,8 +150,8 @@ function valorVar(row){return evo.variavel==="temperatura"?row[1]:evo.variavel==
  evo.variavel==="chuva_mm"?row[3]:row[4]}
 function valorAconteceu(a){if(!a)return null;
  return evo.variavel==="temperatura"?a.temperatura_c:evo.variavel==="chuva_chance"?
- (a.chuva_suporte==null?null:a.chuva_suporte*100):evo.variavel==="chuva_mm"?null:
- (a.ceu_categoria==null?null:[10,50,95][a.ceu_categoria])}
+ (a.chuva_suporte==null?null:a.chuva_suporte*100):evo.variavel==="chuva_mm"?a.chuva_mm:
+ (a.nuvens_pct??(a.ceu_categoria==null?null:[10,50,95][a.ceu_categoria]))}
 function grafico(series,horas,ac,pontosEscala){
  const pontos=pontosEscala&&pontosEscala.length?[...pontosEscala]:[];
  if(!pontos.length){for(const sr of series)for(const v of sr.valores)if(v!=null)pontos.push(v);
@@ -272,9 +276,40 @@ function renderRelatos(){
   ${dias.length?`<h3>Por dia</h3>`+dias.map(([d,n])=>`<div class="linha"><span>${esc(d)}</span><span class="pts">${n}</span></div>`).join(""):""}
   <div class="acoes"><a href="relatar.html?v=20261226f">Relatar o tempo onde estou</a></div>`;
 }
+function baixar(nome,texto,tipo){const x=document.createElement("a");
+ x.href=URL.createObjectURL(new Blob([texto],{type:tipo}));x.download=nome;x.click()}
+function renderMetodo(){
+ return`<h2>Método</h2>
+ <p>Seu relato é a verdade de campo e prevalece campo a campo. Placar oficial só contra relato; contra o consenso é separado e rotulado.</p>
+ <p>Sensação (céu/sol) e chuva valem o dobro no geral; temperatura é consulta, estimativa do consenso. Chuva: metade chance calibrada, metade tipo na sua escala; chuvisco intermitente não conta como chuva.</p>
+ <p>Consenso ponderado v1 provisória (25/12/2026): pesos por campo, best_match e INMET/CPTEC fora do voto horário, chuva só afirmada com suporte ponderado acima do limiar, divergência rotulada.</p>
+ <p>Escala dos gráficos igual em Centro e Conquista, calculada dos dois lugares juntos; chuva e nuvens de 0 a 100%.</p>
+ <p>A página externa lê o resumo publicado a cada 15 minutos, sem texto de relato.</p>
+ <div class="acoes"><button class="sec" id="exp-json">Exportar JSON</button>
+ <button class="sec" id="exp-csv">Exportar placar CSV</button></div>`}
+function renderFontes(){
+ const cob=data.fontes_cobertura||{};
+ let h=`<h2>Fontes e cobertura</h2>`;
+ for(const[s2,v]of Object.entries(cob)){
+  h+=`<h3><span class="dot" style="background:${CORES_FONTE[s2]||"#999"}"></span>${esc(NOMES[s2]||s2)}</h3>`;
+  for(const[pl,c]of Object.entries(v.lugares||{}))
+   h+=`<div class="linha"><span>${pl==="centro"?"Centro":"Conquista"} · ${c.horas} horas guardadas<br>
+    <span class="nota">temperatura ${pct(c.temp)} · chance ${pct(c.chance)} · mm ${pct(c.mm)} · nuvens ${pct(c.nuvens)} · umidade ${pct(c.umidade)}</span></span>
+    <span class="pts">última ${quando(c.ultima_coleta)}</span></div>`}
+ return h}
 function renderPainel(){
  const p=$("painel");
- p.innerHTML=tab==="ranking"?renderRanking():tab==="evolucao"?renderEvolucao():renderRelatos();
+ if(tab==="agora"){p.hidden=true;p.innerHTML="";return}
+ p.hidden=false;
+ p.innerHTML=tab==="ranking"?renderRanking():tab==="evolucao"?renderEvolucao():
+  tab==="metodo"?renderMetodo():tab==="fontes"?renderFontes():renderRelatos();
+ const ej=$("exp-json"),ec=$("exp-csv");
+ if(ej)ej.onclick=()=>baixar("ranking-tempo-resumo.json",JSON.stringify(data,null,1),"application/json");
+ if(ec)ec.onclick=()=>{let csv="lugar;campo;fonte;pontos;total;avaliacoes;nota\n";
+  for(const[pl,campos]of Object.entries(data.placar_oficial||{}))
+   for(const[campo,fs]of Object.entries(campos))
+    for(const[s2,v]of Object.entries(fs))csv+=`${pl};${campo};${s2};${v.points};${v.total};${v.n};${v.nota??""}\n`;
+  baixar("ranking-tempo-placar.csv",csv,"text/csv")};
  const f=$("focal");if(f)f.onchange=()=>{focal=f.value;renderPainel()};
  const bind=(id,key)=>{const el=$(id);if(el)el.onchange=()=>{evo[key]=el.value;renderPainel()}};
  const diaEl=$("evo-dia");if(diaEl)diaEl.onchange=()=>{if(diaEl.value){evo.dia=diaEl.value;renderPainel()}};
