@@ -340,3 +340,13 @@ $("fonte").onchange=()=>{fonte=$("fonte").value;render()};
 $("padrao").onclick=()=>{localStorage.setItem("fontePadrao",fonte);render()};
 $("detalhe-btn").onclick=()=>{detalheAberto=!detalheAberto;$("detalhe").hidden=!detalheAberto;
  $("detalhe-btn").textContent=(detalheAberto?"▾":"▸")+" Detalhe"};
+
+$("coletar-agora").onclick=async()=>{const b=$("coletar-agora"),st=$("coletar-status");
+ b.disabled=true;b.textContent="Coletando…";st.textContent="Pedindo coleta agora…";
+ try{const r=await fetch("https://script.google.com/macros/s/AKfycbxafM0lpMDYUFulQYg3UkIfVtii56tWOyHPBAFEk1N8kjQhfZQu7FCSi1BoRBGOa8li/exec",
+ {method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"coletar_agora"})});
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok||j.ok===false)throw new Error(j.error||"falha");
+ st.textContent="Coleta pedida. A página atualiza em alguns minutos.";
+ }catch(e){st.textContent="Não consegui pedir a coleta agora. Tenta de novo em instantes."}
+ b.disabled=false;b.textContent="Coletar agora";};
