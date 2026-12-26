@@ -148,9 +148,10 @@ function valorAconteceu(a){if(!a)return null;
  return evo.variavel==="temperatura"?a.temperatura_c:evo.variavel==="chuva_chance"?
  (a.chuva_suporte==null?null:a.chuva_suporte*100):evo.variavel==="chuva_mm"?null:
  (a.ceu_categoria==null?null:[10,50,95][a.ceu_categoria])}
-function grafico(series,horas,ac){
- const pontos=[];for(const sr of series)for(const v of sr.valores)if(v!=null)pontos.push(v);
- for(const t of horas){const v=valorAconteceu(ac[t]);if(v!=null)pontos.push(v)}
+function grafico(series,horas,ac,pontosEscala){
+ const pontos=pontosEscala&&pontosEscala.length?[...pontosEscala]:[];
+ if(!pontos.length){for(const sr of series)for(const v of sr.valores)if(v!=null)pontos.push(v);
+ for(const t of horas){const v=valorAconteceu(ac[t]);if(v!=null)pontos.push(v)}}
  if(!pontos.length)return`<p class="nota">Sem dados nesta seleção.</p>`;
  const W=680,H=256,pl=44,pr=8,pt=4,pb=34;
  let lo=Math.min(...pontos),hi=Math.max(...pontos);
@@ -231,18 +232,26 @@ function renderEvolucao(){
  const horas=Array.from({length:24},(_,i)=>`${evo.dia}T${String(i).padStart(2,"0")}:00:00-03:00`);
  const ac=(ev.aconteceu||{})[place]||{};
  const bandas=evo.banda==="todas"?BANDAS:evo.banda==="curto"?BANDAS.slice(0,3):evo.banda==="longo"?BANDAS.slice(3):[evo.banda];
- let series=[],colunas=[];
- if(evo.fonte==="todas"){
-  const fontes=Object.keys(((ev.series||{})[place])||{});
-  for(const f of fontes){const serie=((ev.series||{})[place]||{})[f]||{};
-   const valores=horas.map(t=>{for(const b of bandas){const r=(serie[b]||[]).find(r=>r[0]===t);if(r)return valorVar(r)}return null});
-   if(valores.some(v=>v!=null)){series.push({nome:NOMES[f]||f,cor:CORES_FONTE[f]||"#ccc",valores});colunas.push(f)}}
- }else{
-  const serie=((ev.series||{})[place]||{})[evo.fonte]||{};
-  for(const b of bandas){const valores=horas.map(t=>{const r=(serie[b]||[]).find(r=>r[0]===t);return r?valorVar(r):null});
-   if(valores.some(v=>v!=null)){series.push({nome:"Previu "+BANDA_LABEL[b],cor:CORES[BANDAS.indexOf(b)],valores});colunas.push(b)}}
+ const seriesDoLugar=lugar=>{let ss=[],cc=[];
+  if(evo.fonte==="todas"){
+   for(const f of Object.keys(((ev.series||{})[lugar])||{})){const serie=((ev.series||{})[lugar]||{})[f]||{};
+    const valores=horas.map(t=>{for(const b of bandas){const r=(serie[b]||[]).find(r=>r[0]===t);if(r)return valorVar(r)}return null});
+    if(valores.some(v=>v!=null)){ss.push({nome:NOMES[f]||f,cor:CORES_FONTE[f]||"#ccc",valores});cc.push(f)}}
+  }else{
+   const serie=((ev.series||{})[lugar]||{})[evo.fonte]||{};
+   for(const b of bandas){const valores=horas.map(t=>{const r=(serie[b]||[]).find(r=>r[0]===t);return r?valorVar(r):null});
+    if(valores.some(v=>v!=null)){ss.push({nome:"Previu "+BANDA_LABEL[b],cor:CORES[BANDAS.indexOf(b)],valores});cc.push(b)}}
+  }
+  return{series:ss,colunas:cc}};
+ const atual=seriesDoLugar(place);let series=atual.series,colunas=atual.colunas;
+ // Escala única Centro+Conquista: mesmo dia, variável, fonte/modo e antecedência.
+ const pontosEscala=[];
+ for(const lugar of["centro","conquista"]){
+  for(const sr of seriesDoLugar(lugar).series)for(const v of sr.valores)if(v!=null)pontosEscala.push(v);
+  const acL=(ev.aconteceu||{})[lugar]||{};
+  for(const t of horas){const v=valorAconteceu(acL[t]);if(v!=null)pontosEscala.push(v)}
  }
- h+=grafico(series,horas,ac);
+ h+=grafico(series,horas,ac,pontosEscala);
  hoverAtual={series,horas,ac};
  h+=`<div class="tabela-wrap"><table><thead><tr><th>Hora</th>${colunas.map(c=>`<th>${esc(c)}</th>`).join("")}<th>Aconteceu</th></tr></thead><tbody>`
   +horas.map((t,i)=>{const a=ac[t];const va=valorAconteceu(a);
