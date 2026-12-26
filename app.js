@@ -8,8 +8,10 @@ const horaFmt=t=>{const d=new Date(t);let h=d.getHours(),ap=h>=12?"PM":"AM";h=h%
 const quando=t=>t?new Date(t).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"numeric",minute:"2-digit",hour12:true}):"";
 const ceuNome=c=>["céu aberto","poucas nuvens","nublado","céu fechado"][c]||"céu sem dado";
 const BANDAS=["0-3h","3-6h","6-12h","12-24h","1-2d","2-3d","3-5d","5-7d"];
-const CORES_FONTE={"best_match":"#e0d264","gfs":"#f06464","ecmwf":"#5db2f0","icon":"#7dd87d","gem":"#b48ce0","yr.no":"#64d8cb","openweather":"#f0a35d","weatherapi":"#e06c9f","weather.com":"#ffffff","inmet":"#ffd166","cptec":"#8ecae6"};
-const CORES=["#5db2f0","#f0a35d","#7dd87d","#e06c9f","#b48ce0","#e0d264","#64d8cb","#f06464"];
+const CORES_FONTE={"best_match":"#64748b","gfs":"#2563eb","ecmwf":"#7c3aed","icon":"#db2777","gem":"#1d8a5f","yr.no":"#0e7490","openweather":"#e8590c","weatherapi":"#c026d3","weather.com":"#d97706","inmet":"#15803d","cptec":"#b45309"};
+const NOMES={"best_match":"best_match","gfs":"GFS","ecmwf":"ECMWF","icon":"ICON","gem":"GEM","yr.no":"yr.no","openweather":"OpenWeather","weatherapi":"WeatherAPI","weather.com":"Weather.com","inmet":"INMET","cptec":"CPTEC/INPE"};
+const CORES=["#b91c1c","#ea580c","#a16207","#15803d","#0891b2","#2563eb","#7c3aed","#db2777"];
+const BANDA_LABEL={"0-3h":"0-3h antes","3-6h":"3-6h antes","6-12h":"6-12h antes","12-24h":"12-24h antes","1-2d":"1–2 dias antes","2-3d":"2–3 dias antes","3-5d":"3–5 dias antes","5-7d":"5–7 dias antes"};
 const COND={"clear":"céu aberto","sunny":"sol","cloudy":"nublado","mostly cloudy":"muito nublado",
 "partly cloudy":"parcialmente nublado","few clouds":"poucas nuvens","scattered clouds":"nuvens esparsas",
 "overcast":"céu fechado","light rain":"chuva leve","moderate rain":"chuva moderada","heavy rain":"chuva forte",
@@ -30,7 +32,7 @@ function melhor(campo){const f=(((data.placar_oficial||{})[place]||{})[campo])||
  return ent[0]||Object.entries(f).sort((x,y)=>(y[1].nota||0)-(x[1].nota||0))[0]}
 function cartao(rotulo,campo){const m=melhor(campo);
  if(!m)return`<div class="melhor"><div class="rot">${rotulo}</div><div class="fonte">acumulando</div></div>`;
- const[s,v]=m;return`<div class="melhor"><div class="rot">${rotulo}</div><div class="fonte">${esc(s)}</div>
+ const[s,v]=m;return`<div class="melhor"><div class="rot">${rotulo}</div><div class="fonte"><span class="dot" style="background:${CORES_FONTE[s]||"#999"}"></span>${esc(NOMES[s]||s)}</div>
  <div class="pts">${num(v.points)} de ${Math.round(v.total)} pts<br>${v.n} avaliações</div></div>`}
 function posicaoFonte(f){const g=(((data.placar_oficial||{})[place]||{}).geral)||{};
  const ent=Object.entries(g).filter(([,v])=>!v.amostra_pequena).sort((x,y)=>y[1].nota-x[1].nota);
@@ -92,9 +94,9 @@ function tabelaPlacar(placar,campo,titulo){
  const f=((placar||{})[place]||{})[campo]||{};
  const ent=Object.entries(f).sort((x,y)=>(y[1].nota||0)-(x[1].nota||0));
  if(!ent.length)return"";
- return`<h2>${titulo}</h2>`+ent.map(([s,v],i)=>`<div class="linha"><span>${i+1}. <b>${esc(s)}</b>${v.amostra_pequena?' <span class="nota">amostra pequena</span>':""}</span>
+ return`<h2>${titulo}</h2>`+ent.map(([s,v],i)=>`<div class="linha"><span>${i+1}. <span class="dot" style="background:${CORES_FONTE[s]||"#999"}"></span><b>${esc(NOMES[s]||s)}</b>${v.amostra_pequena?' <span class="nota">amostra pequena</span>':""}</span>
   <span class="pts">${num(v.points)}/${Math.round(v.total)} pts · ${v.n} avaliações</span></div>
-  <div class="bar"><i style="width:${Math.round((v.nota||0)*100)}%"></i></div>`).join("");
+  <div class="bar"><i style="width:${Math.round((v.nota||0)*100)}%;background:${CORES_FONTE[s]||"var(--accent)"}"></i></div>`).join("");
 }
 function renderRanking(){
  let h=tabelaPlacar(data.placar_oficial,"geral","Geral · sensação e chuva ×2")
@@ -110,19 +112,19 @@ function renderRanking(){
   h+=`<h2>Confronto no mesmo relógio</h2><label class="sel-linha">Fonte focal
    <select id="focal">${focais.map(f=>`<option ${f===focal?"selected":""}>${esc(f)}</option>`).join("")}</select></label>`
    +Object.entries(cc).sort((x,y)=>(y[1].nota||0)-(x[1].nota||0)).map(([s,v],i)=>
-    `<div class="linha"><span>${i+1}. <b>${esc(s)}</b></span><span class="pts">${num(v.points)}/${Math.round(v.total)} pts · ${v.n}</span></div>`).join("");
+    `<div class="linha"><span>${i+1}. <span class="dot" style="background:${CORES_FONTE[s]||"#999"}"></span><b>${esc(NOMES[s]||s)}</b></span><span class="pts">${num(v.points)}/${Math.round(v.total)} pts · ${v.n}</span></div>`).join("");
  }
  const est=((data.estratos_hora_do_dia||{})[place]||{});
  for(const campo of["sensacao","chuva"]){const ent=Object.entries(est[campo]||{})
    .sort((x,y)=>(y[1].nota_estratos||0)-(x[1].nota_estratos||0));
   if(ent.length)h+=`<h2>Faixas do dia · ${campo==="chuva"?"chuva":"sensação"}</h2>`+ent.map(([s,v])=>
-   `<div class="linha"><span><b>${esc(s)}</b>${v.cobertura_parcial?' <span class="nota">cobertura parcial</span>':""}<br>
+   `<div class="linha"><span><span class="dot" style="background:${CORES_FONTE[s]||"#999"}"></span><b>${esc(NOMES[s]||s)}</b>${v.cobertura_parcial?' <span class="nota">cobertura parcial</span>':""}<br>
     <span class="nota">${["madrugada","manha","tarde","noite"].map(b=>`${b} ${v.estratos[b]?num(v.estratos[b].nota,3)+" ("+v.estratos[b].n+")":"—"}`).join(" · ")}</span></span>
     <span class="pts">${num(v.nota_estratos,3)}</span></div>`).join("");
  }
  const cob=Object.entries(data.ajuste_cobertura||{}).filter(([k])=>k.split("|")[1]===place);
  if(cob.length)h+=`<h2>Ajuste de cobertura</h2>`+cob.sort((x,y)=>(y[1].nota_ajustada||0)-(x[1].nota_ajustada||0))
-  .map(([k,v])=>{const[s,,campo]=k.split("|");return`<div class="linha"><span><b>${esc(s)}</b> · ${esc(campo)}${v.esparsa?' <span class="nota">esparsa</span>':""}</span>
+  .map(([k,v])=>{const[s,,campo]=k.split("|");return`<div class="linha"><span><span class="dot" style="background:${CORES_FONTE[s]||"#999"}"></span><b>${esc(NOMES[s]||s)}</b> · ${esc(campo)}${v.esparsa?' <span class="nota">esparsa</span>':""}</span>
    <span class="pts">${num(v.nota,3)} → ${num(v.nota_ajustada,3)} · ${v.n}</span></div>`}).join("");
  const longo=Object.entries(data.longo_prazo||{}).filter(([k])=>k.split("|")[0]===place);
  if(longo.length){h+=`<h2>Longo prazo</h2>`;
@@ -150,25 +152,28 @@ function grafico(series,horas,ac){
  const pontos=[];for(const sr of series)for(const v of sr.valores)if(v!=null)pontos.push(v);
  for(const t of horas){const v=valorAconteceu(ac[t]);if(v!=null)pontos.push(v)}
  if(!pontos.length)return`<p class="nota">Sem dados nesta seleção.</p>`;
- const W=680,H=300,pl=44,pr=14,pt=16,pb=34;
+ const W=680,H=256,pl=44,pr=8,pt=4,pb=34;
  let lo=Math.min(...pontos),hi=Math.max(...pontos);
  if(evo.variavel==="chuva_chance"||evo.variavel==="nuvens"){lo=0;hi=100}
  else if(evo.variavel==="chuva_mm"){lo=0;hi=Math.max(hi,2)}
  else{const m=Math.max(1,(hi-lo)*.12);lo=Math.floor(lo-m);hi=Math.ceil(hi+m)}
  const X=i=>pl+i*(W-pl-pr)/23,Y=v=>pt+(hi-v)*(H-pt-pb)/(hi-lo||1);
  const unidade=evo.variavel==="temperatura"?"°":evo.variavel==="chuva_mm"?" mm":"%";
- let svg=`<div class="grafico-wrap"><svg class="grafico" viewBox="0 0 ${W} ${H}" role="img">`;
+ const ysJson=JSON.stringify(series.map(sr=>sr.valores.map(v=>v==null?null:Math.round(Y(v)*10)/10)));
+ let svg=`<div class="grafico-wrap"><svg class="grafico" data-ys='${ysJson}' viewBox="0 0 ${W} ${H}" role="img">`;
  for(let g=0;g<=4;g++){const v=lo+(hi-lo)*g/4,y=Y(v);
   svg+=`<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" class="grade"/><text x="${pl-6}" y="${y+4}" class="eixo" text-anchor="end">${num(v,evo.variavel==="chuva_mm"?1:0)}${unidade}</text>`}
  horas.forEach((t,i)=>{if(i%3===0||i===23)svg+=`<text x="${X(i)}" y="${H-10}" class="eixo" text-anchor="middle">${horaFmt(t)}</text>`});
  horas.forEach((t,i)=>{if(ac[t]?.origem==="relato")svg+=`<line x1="${X(i)}" y1="${pt}" x2="${X(i)}" y2="${H-pb}" class="relato-linha"/><text x="${X(i)+4}" y="${pt+10}" class="relato-txt">relato</text>`});
- for(const sr of series){
-  const pts=sr.valores.map((v,i)=>v==null?"":`${X(i)},${Y(v)}`).filter(Boolean).join(" ");
-  if(pts)svg+=`<polyline points="${pts}" fill="none" stroke="${sr.cor}" stroke-width="2.2" stroke-linejoin="round"/>`;
-  sr.valores.forEach((v,i)=>{if(v!=null)svg+=`<circle cx="${X(i)}" cy="${Y(v)}" r="2.6" fill="${sr.cor}"><title>${esc(sr.nome)} · ${horaFmt(horas[i])} · ${num(v,evo.variavel==="chuva_mm"?1:0)}${unidade}</title></circle>`});
- }
- const ptsAc=horas.map((t,i)=>{const v=valorAconteceu(ac[t]);return v==null?"":`${X(i)},${Y(v)}`}).filter(Boolean).join(" ");
- if(ptsAc)svg+=`<polyline points="${ptsAc}" fill="none" stroke="var(--text)" stroke-width="2.6" stroke-dasharray="2 5" stroke-linecap="round"/>`;
+ const caminho=vals=>{const p=vals.map((v,i)=>v==null?null:[X(i),Y(v)]).filter(Boolean);
+  if(!p.length)return"";let d=`M${p[0][0]},${p[0][1]}`;
+  for(let i=0;i<p.length-1;i++){const p0=p[Math.max(0,i-1)],p1=p[i],p2=p[i+1],p3=p[Math.min(p.length-1,i+2)];
+   d+=`C${p1[0]+(p2[0]-p0[0])/6},${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6},${p2[1]-(p3[1]-p1[1])/6} ${p2[0]},${p2[1]}`}return d};
+ for(const sr of series){const d=caminho(sr.valores);
+  if(d)svg+=`<path class="linha-anim" pathLength="1" d="${d}" fill="none" stroke="${sr.cor}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`}
+ const dAc=caminho(horas.map(t=>valorAconteceu(ac[t])));
+ if(dAc)svg+=`<path class="linha-fade" d="${dAc}" fill="none" stroke="var(--text)" stroke-width="3" stroke-dasharray="2 3" stroke-linecap="round"/>`;
+ svg+=`<g class="pontos-ativos"></g>`;
  svg+=`<line class="hover-linha" y1="${pt}" y2="${H-pb}" hidden/><rect class="hover-area" x="${pl}" y="${pt}" width="${W-pl-pr}" height="${H-pt-pb}" fill="transparent"/></svg><div class="tooltip" hidden></div></div>`;
  const legenda=`<div class="legenda">${series.map(sr=>`<span><i style="background:${sr.cor}"></i>${esc(sr.nome)}</span>`).join("")}<span><i class="aconteceu"></i>Aconteceu (relato quando há; sem relato, consenso assumido)</span></div>`;
  return svg+legenda;
@@ -179,12 +184,14 @@ function ligarHover(series,horas,ac){
  const unidade=evo.variavel==="temperatura"?"°":evo.variavel==="chuva_mm"?" mm":"%";
  svg.addEventListener("mousemove",e=>{const r=svg.getBoundingClientRect();
   const x=(e.clientX-r.left)/r.width*680;const i=Math.max(0,Math.min(23,Math.round((x-44)/(680-44-14)*23)));
-  const px=44+i*(680-44-14)/23;linha.setAttribute("x1",px);linha.setAttribute("x2",px);linha.hidden=false;
+  const px=44+i*(680-44-8)/23;linha.setAttribute("x1",px);linha.setAttribute("x2",px);linha.hidden=false;
+  const pa=wrap.querySelector(".pontos-ativos");const ys=JSON.parse(svg.dataset.ys||"[]");
+  if(pa)pa.innerHTML=series.map((sr,k)=>sr.valores[i]==null?"":`<circle cx="${px}" cy="${ys[k][i]}" r="4" fill="${sr.cor}" stroke="var(--card)" stroke-width="2"/>`).join("");
   const va=valorAconteceu(ac[horas[i]]);
   tip.innerHTML=`<b>${horaFmt(horas[i])}</b>`+series.map(sr=>sr.valores[i]==null?"":`<br><i style="background:${sr.cor}"></i>${esc(sr.nome)}: ${num(sr.valores[i],evo.variavel==="chuva_mm"?1:0)}${unidade}`).join("")
    +(va!=null?`<br><i class="aconteceu"></i>aconteceu: ${num(va,evo.variavel==="chuva_mm"?1:0)}${unidade} (${ac[horas[i]]?.origem==="relato"?"relato":"consenso"})`:"");
   tip.hidden=false;tip.style.left=Math.min(72,i/23*100)+"%";});
- svg.addEventListener("mouseleave",()=>{tip.hidden=true;linha.hidden=true});
+ svg.addEventListener("mouseleave",()=>{tip.hidden=true;linha.hidden=true;const pa=wrap.querySelector(".pontos-ativos");if(pa)pa.innerHTML=""});
 }
 let hoverAtual=null;
 function renderEvolucao(){
@@ -195,18 +202,23 @@ function renderEvolucao(){
  if(!fontesE.includes(evo.fonte))evo.fonte="todas";
  const idx=dias.indexOf(evo.dia);
  let h=`<h2>Previu × aconteceu</h2><div class="filtros">
-  <span class="dia-sel"><button class="mini" id="evo-ant" ${idx<=0?"disabled":""}>‹ dia anterior</button>
+  <span class="dia-sel"><button class="mini pill" id="evo-ant" ${idx<=0?"disabled":""}>‹ dia anterior</button>
   <label>Dia <input type="date" id="evo-dia" value="${evo.dia}" min="${dias[0]}" max="${dias[dias.length-1]}"></label>
-  <button class="mini" id="evo-seg" ${idx>=dias.length-1?"disabled":""}>dia seguinte ›</button></span>
-  <label>Lugar <select id="evo-lugar"><option value="centro" ${place==="centro"?"selected":""}>Centro</option><option value="conquista" ${place==="conquista"?"selected":""}>Conquista</option></select></label>
-  <label>Fonte <select id="evo-fonte">${fontesE.map(f=>`<option value="${esc(f)}" ${f===evo.fonte?"selected":""}>${f==="todas"?"Todas juntas":esc(f)}</option>`).join("")}</select></label>
+  <button class="mini pill" id="evo-seg" ${idx>=dias.length-1?"disabled":""}>dia seguinte ›</button>
+  <span class="nota">histórico guardado e próximos 7 dias: ${dias[0].split("-").reverse().join("/")} a ${dias[dias.length-1].split("-").reverse().join("/")}</span></span></div>
+  <div class="filtros">
+  <span class="chips" role="group" aria-label="Lugar">${["centro","conquista"].map(p=>`<button class="chip ${place===p?"on":""}" data-evo-place="${p}">${p==="centro"?"Centro":"Conquista"}</button>`).join("")}</span>
+  <span class="chips" role="group" aria-label="Modo da evolução">
+   <button class="chip ${evo.fonte!=="todas"?"on":""}" id="evo-uma">Uma fonte</button>
+   <button class="chip ${evo.fonte==="todas"?"on":""}" id="evo-todas">Tudo junto</button></span>
+  <label>Fonte <select id="evo-fonte">${fontesE.filter(f=>f!=="todas").map(f=>`<option value="${esc(f)}" ${f===evo.fonte?"selected":""}>${esc(NOMES[f]||f)}</option>`).join("")}</select></label>
   <label>Variável <select id="evo-var">
-   <option value="temperatura" ${evo.variavel==="temperatura"?"selected":""}>temperatura</option>
-   <option value="chuva_chance" ${evo.variavel==="chuva_chance"?"selected":""}>chance de chuva</option>
-   <option value="chuva_mm" ${evo.variavel==="chuva_mm"?"selected":""}>quantidade de chuva</option>
-   <option value="nuvens" ${evo.variavel==="nuvens"?"selected":""}>nuvens</option></select></label>
-  <label>Antecedência <select id="evo-banda"><option value="todas" ${evo.banda==="todas"?"selected":""}>todas</option>
-   ${BANDAS.map(b=>`<option ${b===evo.banda?"selected":""}>${b}</option>`).join("")}</select></label></div>`;
+   <option value="chuva_chance" ${evo.variavel==="chuva_chance"?"selected":""}>Chance de chuva</option>
+   <option value="chuva_mm" ${evo.variavel==="chuva_mm"?"selected":""}>Quantidade de chuva</option>
+   <option value="temperatura" ${evo.variavel==="temperatura"?"selected":""}>Temperatura</option>
+   <option value="nuvens" ${evo.variavel==="nuvens"?"selected":""}>Nuvens</option></select></label></div>
+  <div class="filtros"><span class="nota">Antecedência do Previu × aconteceu</span>
+  <span class="chips">${["todas","curto","longo",...BANDAS].map(b=>`<button class="chip ${evo.banda===b?"on":""}" data-banda="${b}">${b==="todas"?"Todas":b==="curto"?"Curto prazo (0–12h)":b==="longo"?"Longo prazo (12h–7 dias)":BANDA_LABEL[b]}</button>`).join("")}</span></div>`;
  if(evo.fonte==="inmet"||evo.fonte==="cptec"){
   const nac=(data.nacionais||[]).filter(n=>n.source===evo.fonte&&n.forecast_date===evo.dia);
   const ac=Object.entries(((ev.aconteceu||{})[place])||{}).filter(([t])=>t.startsWith(evo.dia));
@@ -218,17 +230,17 @@ function renderEvolucao(){
  }
  const horas=Array.from({length:24},(_,i)=>`${evo.dia}T${String(i).padStart(2,"0")}:00:00-03:00`);
  const ac=(ev.aconteceu||{})[place]||{};
- const bandas=evo.banda==="todas"?BANDAS:[evo.banda];
+ const bandas=evo.banda==="todas"?BANDAS:evo.banda==="curto"?BANDAS.slice(0,3):evo.banda==="longo"?BANDAS.slice(3):[evo.banda];
  let series=[],colunas=[];
  if(evo.fonte==="todas"){
   const fontes=Object.keys(((ev.series||{})[place])||{});
   for(const f of fontes){const serie=((ev.series||{})[place]||{})[f]||{};
    const valores=horas.map(t=>{for(const b of bandas){const r=(serie[b]||[]).find(r=>r[0]===t);if(r)return valorVar(r)}return null});
-   if(valores.some(v=>v!=null)){series.push({nome:f,cor:CORES_FONTE[f]||"#ccc",valores});colunas.push(f)}}
+   if(valores.some(v=>v!=null)){series.push({nome:NOMES[f]||f,cor:CORES_FONTE[f]||"#ccc",valores});colunas.push(f)}}
  }else{
   const serie=((ev.series||{})[place]||{})[evo.fonte]||{};
   for(const b of bandas){const valores=horas.map(t=>{const r=(serie[b]||[]).find(r=>r[0]===t);return r?valorVar(r):null});
-   if(valores.some(v=>v!=null)){series.push({nome:"Previu "+b+" antes",cor:CORES[BANDAS.indexOf(b)],valores});colunas.push(b)}}
+   if(valores.some(v=>v!=null)){series.push({nome:"Previu "+BANDA_LABEL[b],cor:CORES[BANDAS.indexOf(b)],valores});colunas.push(b)}}
  }
  h+=grafico(series,horas,ac);
  hoverAtual={series,horas,ac};
@@ -259,10 +271,16 @@ function renderPainel(){
  const diaEl=$("evo-dia");if(diaEl)diaEl.onchange=()=>{if(diaEl.value){evo.dia=diaEl.value;renderPainel()}};
  const ant=$("evo-ant"),seg=$("evo-seg");const diasEv=(data.evolucao||{}).dias||[];
  if(ant)ant.onclick=()=>{evo.dia=diasEv[diasEv.indexOf(evo.dia)-1];renderPainel()};
- if(seg)seg.onclick=()=>{evo.dia=diasEv[diasEv.indexOf(evo.dia)+1];renderPainel()};bind("evo-fonte","fonte");bind("evo-var","variavel");bind("evo-banda","banda");
+ if(seg)seg.onclick=()=>{evo.dia=diasEv[diasEv.indexOf(evo.dia)+1];renderPainel()};bind("evo-var","variavel");
+ const ef=$("evo-fonte");if(ef)ef.onchange=()=>{evo.fonte=ef.value;renderPainel()};
+ const uma=$("evo-uma"),tod=$("evo-todas");
+ if(uma)uma.onclick=()=>{if(evo.fonte==="todas")evo.fonte="icon";renderPainel()};
+ if(tod)tod.onclick=()=>{evo.fonte="todas";renderPainel()};
+ document.querySelectorAll("[data-banda]").forEach(b=>b.onclick=()=>{evo.banda=b.dataset.banda;renderPainel()});
+ document.querySelectorAll("[data-evo-place]").forEach(b=>b.onclick=()=>{place=b.dataset.evoPlace;
+  document.querySelectorAll("[data-place]").forEach(x=>x.classList.toggle("on",x.dataset.place===place));render()});
  if(hoverAtual)ligarHover(hoverAtual.series,hoverAtual.horas,hoverAtual.ac);
- const lug=$("evo-lugar");if(lug)lug.onchange=()=>{place=lug.value;
-  document.querySelectorAll("[data-place]").forEach(x=>x.classList.toggle("on",x.dataset.place===place));render()};
+
 }
 fetch("data/resumo.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{data=d;
  place=(d.settings&&d.settings.lugar_padrao)||"centro";
