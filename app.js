@@ -54,11 +54,9 @@ function render(){
     const corpo=String(x.body||"").trim();
     const periodo=[x.issued_at?"de "+quando(x.issued_at):"",x.valid_until?"até "+quando(x.valid_until):""]
       .filter(Boolean).join(" ");
-    return `<div class="alerta"><b>⚠️ ${esc(x.title||"Aviso de risco")}</b>`+
-      (corpo&&corpo.toLowerCase()!==String(x.title||"").trim().toLowerCase()
-        ?`<br>${esc(corpo)}`:`<br>A fonte publicou só o título deste aviso.`)+
-      (periodo?`<br><small>${esc(periodo)}</small>`:"")+
-      `<br><small>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(fonte)}</a>`:esc(fonte)}</small></div>`;
+    const extra=[x.severity,x.instructions||x.instrucoes,corpo&&corpo.toLowerCase()!==String(x.title||"").trim().toLowerCase()?corpo:""].filter(Boolean).join(" · ");
+    const linha=`⚠️ <b>${esc(x.title||"Aviso de risco")}</b>${periodo?" "+esc(periodo):""} - ${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(fonte)}</a>`:esc(fonte)}`;
+    return `<div class="alerta"${extra?` title="${esc(extra)}"`:""}>${linha}</div>`;
   }).join("");
   renderPainel();
   $("rodape").textContent="Coleta horária no GitHub Actions, banco no Turso. Placar oficial só contra os relatos do Diego; sem texto de relato nesta página.";
