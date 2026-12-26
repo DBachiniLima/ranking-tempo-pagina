@@ -215,7 +215,7 @@ function renderRelatos(){
   <p><b>${r.n||0}</b> relatos${r.ultimo?", último em "+quando(r.ultimo):""}.</p>
   ${lista("Chuva",r.chuva)}${lista("Céu",r.ceu)}${lista("Sensação",r.sensacao)}
   ${dias.length?`<h3>Por dia</h3>`+dias.map(([d,n])=>`<div class="linha"><span>${esc(d)}</span><span class="pts">${n}</span></div>`).join(""):""}
-  <div class="acoes"><a href="relatar.html">Relatar o tempo onde estou</a></div>`;
+  <div class="acoes"><a href="relatar.html?v=20261226f">Relatar o tempo onde estou</a></div>`;
 }
 function renderPainel(){
  const p=$("painel");
