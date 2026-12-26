@@ -44,9 +44,22 @@ function render(){
       +cartao("Melhor em sensação","sensacao","céu e sol")
       +cartao("Melhor em chuva","chuva","previsão de chuva");
   }
-  $("alerta").innerHTML=(data.alertas_contexto||[]).map(x=>
-    `<div class="alerta"><b>⚠️ ${esc(x.title||"Aviso de risco")}</b><br>${esc(x.body||"")}
-     <br><small>${esc(x.source_label||"Defesa Civil")} · contexto, não pontua</small></div>`).join("");
+  const alertasVistos=new Set();
+  const alertas=(data.alertas_contexto||[]).filter(x=>{
+    const chave=[x.title,x.body,x.source_label].map(v=>String(v||"").trim().replace(/\s+/g," ").toLowerCase()).join("|");
+    if(alertasVistos.has(chave))return false;
+    alertasVistos.add(chave);return true;});
+  $("alerta").innerHTML=alertas.map(x=>{
+    const fonte=String(x.source_label||"Defesa Civil").replace(/\s*\(contexto, não pontua\)\s*/g,"").trim();
+    const corpo=String(x.body||"").trim();
+    const periodo=[x.issued_at?"de "+quando(x.issued_at):"",x.valid_until?"até "+quando(x.valid_until):""]
+      .filter(Boolean).join(" ");
+    return `<div class="alerta"><b>⚠️ ${esc(x.title||"Aviso de risco")}</b>`+
+      (corpo&&corpo.toLowerCase()!==String(x.title||"").trim().toLowerCase()
+        ?`<br>${esc(corpo)}`:`<br>A fonte publicou só o título deste aviso.`)+
+      (periodo?`<br><small>${esc(periodo)}</small>`:"")+
+      `<br><small>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(fonte)}</a>`:esc(fonte)}</small></div>`;
+  }).join("");
   renderPainel();
   $("rodape").textContent="Coleta horária no GitHub Actions, banco no Turso. Placar oficial só contra os relatos do Diego; sem texto de relato nesta página.";
 }
