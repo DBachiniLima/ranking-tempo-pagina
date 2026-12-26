@@ -8,6 +8,7 @@ const horaFmt=t=>{const d=new Date(t);let h=d.getHours(),ap=h>=12?"PM":"AM";h=h%
 const quando=t=>t?new Date(t).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"numeric",minute:"2-digit",hour12:true}):"";
 const ceuNome=c=>["céu aberto","poucas nuvens","nublado","céu fechado"][c]||"céu sem dado";
 const BANDAS=["0-3h","3-6h","6-12h","12-24h","1-2d","2-3d","3-5d","5-7d"];
+const CORES_FONTE={"best_match":"#e0d264","gfs":"#f06464","ecmwf":"#5db2f0","icon":"#7dd87d","gem":"#b48ce0","yr.no":"#64d8cb","openweather":"#f0a35d","weatherapi":"#e06c9f","weather.com":"#ffffff","inmet":"#ffd166","cptec":"#8ecae6"};
 const CORES=["#5db2f0","#f0a35d","#7dd87d","#e06c9f","#b48ce0","#e0d264","#64d8cb","#f06464"];
 const COND={"clear":"céu aberto","sunny":"sol","cloudy":"nublado","mostly cloudy":"muito nublado",
 "partly cloudy":"parcialmente nublado","few clouds":"poucas nuvens","scattered clouds":"nuvens esparsas",
@@ -145,22 +146,66 @@ function valorAconteceu(a){if(!a)return null;
  return evo.variavel==="temperatura"?a.temperatura_c:evo.variavel==="chuva_chance"?
  (a.chuva_suporte==null?null:a.chuva_suporte*100):evo.variavel==="chuva_mm"?null:
  (a.ceu_categoria==null?null:[10,50,95][a.ceu_categoria])}
+function grafico(series,horas,ac){
+ const pontos=[];for(const sr of series)for(const v of sr.valores)if(v!=null)pontos.push(v);
+ for(const t of horas){const v=valorAconteceu(ac[t]);if(v!=null)pontos.push(v)}
+ if(!pontos.length)return`<p class="nota">Sem dados nesta seleção.</p>`;
+ const W=680,H=300,pl=44,pr=14,pt=16,pb=34;
+ let lo=Math.min(...pontos),hi=Math.max(...pontos);
+ if(evo.variavel==="chuva_chance"||evo.variavel==="nuvens"){lo=0;hi=100}
+ else if(evo.variavel==="chuva_mm"){lo=0;hi=Math.max(hi,2)}
+ else{const m=Math.max(1,(hi-lo)*.12);lo=Math.floor(lo-m);hi=Math.ceil(hi+m)}
+ const X=i=>pl+i*(W-pl-pr)/23,Y=v=>pt+(hi-v)*(H-pt-pb)/(hi-lo||1);
+ const unidade=evo.variavel==="temperatura"?"°":evo.variavel==="chuva_mm"?" mm":"%";
+ let svg=`<div class="grafico-wrap"><svg class="grafico" viewBox="0 0 ${W} ${H}" role="img">`;
+ for(let g=0;g<=4;g++){const v=lo+(hi-lo)*g/4,y=Y(v);
+  svg+=`<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" class="grade"/><text x="${pl-6}" y="${y+4}" class="eixo" text-anchor="end">${num(v,evo.variavel==="chuva_mm"?1:0)}${unidade}</text>`}
+ horas.forEach((t,i)=>{if(i%3===0||i===23)svg+=`<text x="${X(i)}" y="${H-10}" class="eixo" text-anchor="middle">${horaFmt(t)}</text>`});
+ horas.forEach((t,i)=>{if(ac[t]?.origem==="relato")svg+=`<line x1="${X(i)}" y1="${pt}" x2="${X(i)}" y2="${H-pb}" class="relato-linha"/><text x="${X(i)+4}" y="${pt+10}" class="relato-txt">relato</text>`});
+ for(const sr of series){
+  const pts=sr.valores.map((v,i)=>v==null?"":`${X(i)},${Y(v)}`).filter(Boolean).join(" ");
+  if(pts)svg+=`<polyline points="${pts}" fill="none" stroke="${sr.cor}" stroke-width="2.2" stroke-linejoin="round"/>`;
+  sr.valores.forEach((v,i)=>{if(v!=null)svg+=`<circle cx="${X(i)}" cy="${Y(v)}" r="2.6" fill="${sr.cor}"><title>${esc(sr.nome)} · ${horaFmt(horas[i])} · ${num(v,evo.variavel==="chuva_mm"?1:0)}${unidade}</title></circle>`});
+ }
+ const ptsAc=horas.map((t,i)=>{const v=valorAconteceu(ac[t]);return v==null?"":`${X(i)},${Y(v)}`}).filter(Boolean).join(" ");
+ if(ptsAc)svg+=`<polyline points="${ptsAc}" fill="none" stroke="var(--text)" stroke-width="2.6" stroke-dasharray="2 5" stroke-linecap="round"/>`;
+ svg+=`<line class="hover-linha" y1="${pt}" y2="${H-pb}" hidden/><rect class="hover-area" x="${pl}" y="${pt}" width="${W-pl-pr}" height="${H-pt-pb}" fill="transparent"/></svg><div class="tooltip" hidden></div></div>`;
+ const legenda=`<div class="legenda">${series.map(sr=>`<span><i style="background:${sr.cor}"></i>${esc(sr.nome)}</span>`).join("")}<span><i class="aconteceu"></i>Aconteceu (relato quando há; sem relato, consenso assumido)</span></div>`;
+ return svg+legenda;
+}
+function ligarHover(series,horas,ac){
+ const wrap=document.querySelector(".grafico-wrap");if(!wrap)return;
+ const svg=wrap.querySelector("svg"),tip=wrap.querySelector(".tooltip"),linha=wrap.querySelector(".hover-linha");
+ const unidade=evo.variavel==="temperatura"?"°":evo.variavel==="chuva_mm"?" mm":"%";
+ svg.addEventListener("mousemove",e=>{const r=svg.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width*680;const i=Math.max(0,Math.min(23,Math.round((x-44)/(680-44-14)*23)));
+  const px=44+i*(680-44-14)/23;linha.setAttribute("x1",px);linha.setAttribute("x2",px);linha.hidden=false;
+  const va=valorAconteceu(ac[horas[i]]);
+  tip.innerHTML=`<b>${horaFmt(horas[i])}</b>`+series.map(sr=>sr.valores[i]==null?"":`<br><i style="background:${sr.cor}"></i>${esc(sr.nome)}: ${num(sr.valores[i],evo.variavel==="chuva_mm"?1:0)}${unidade}`).join("")
+   +(va!=null?`<br><i class="aconteceu"></i>aconteceu: ${num(va,evo.variavel==="chuva_mm"?1:0)}${unidade} (${ac[horas[i]]?.origem==="relato"?"relato":"consenso"})`:"");
+  tip.hidden=false;tip.style.left=Math.min(72,i/23*100)+"%";});
+ svg.addEventListener("mouseleave",()=>{tip.hidden=true;linha.hidden=true});
+}
+let hoverAtual=null;
 function renderEvolucao(){
  const ev=data.evolucao||{};const dias=ev.dias||[];
  if(!dias.length)return`<div class="vazio"><p>Sem evolução ainda.</p></div>`;
  if(!evo.dia||!dias.includes(evo.dia))evo.dia=dias[Math.min(14,dias.length-1)];
- const fontesE=[...Object.keys(((ev.series||{})[place])||{}),"inmet","cptec"];
- if(!fontesE.includes(evo.fonte))evo.fonte=fontesE[0]||"icon";
+ const fontesE=["todas",...Object.keys(((ev.series||{})[place])||{}),"inmet","cptec"];
+ if(!fontesE.includes(evo.fonte))evo.fonte="todas";
+ const idx=dias.indexOf(evo.dia);
  let h=`<h2>Previu × aconteceu</h2><div class="filtros">
-  <label>Dia <select id="evo-dia">${dias.map(d=>`<option ${d===evo.dia?"selected":""}>${d}</option>`).join("")}</select></label>
+  <span class="dia-sel"><button class="mini" id="evo-ant" ${idx<=0?"disabled":""}>‹ dia anterior</button>
+  <label>Dia <input type="date" id="evo-dia" value="${evo.dia}" min="${dias[0]}" max="${dias[dias.length-1]}"></label>
+  <button class="mini" id="evo-seg" ${idx>=dias.length-1?"disabled":""}>dia seguinte ›</button></span>
   <label>Lugar <select id="evo-lugar"><option value="centro" ${place==="centro"?"selected":""}>Centro</option><option value="conquista" ${place==="conquista"?"selected":""}>Conquista</option></select></label>
-  <label>Fonte <select id="evo-fonte">${fontesE.map(f=>`<option ${f===evo.fonte?"selected":""}>${esc(f)}</option>`).join("")}</select></label>
+  <label>Fonte <select id="evo-fonte">${fontesE.map(f=>`<option value="${esc(f)}" ${f===evo.fonte?"selected":""}>${f==="todas"?"Todas juntas":esc(f)}</option>`).join("")}</select></label>
   <label>Variável <select id="evo-var">
    <option value="temperatura" ${evo.variavel==="temperatura"?"selected":""}>temperatura</option>
    <option value="chuva_chance" ${evo.variavel==="chuva_chance"?"selected":""}>chance de chuva</option>
-   <option value="chuva_mm" ${evo.variavel==="chuva_mm"?"selected":""}>chuva mm</option>
+   <option value="chuva_mm" ${evo.variavel==="chuva_mm"?"selected":""}>quantidade de chuva</option>
    <option value="nuvens" ${evo.variavel==="nuvens"?"selected":""}>nuvens</option></select></label>
-  <label>Antecedência <select id="evo-banda"><option value="todas">todas</option>
+  <label>Antecedência <select id="evo-banda"><option value="todas" ${evo.banda==="todas"?"selected":""}>todas</option>
    ${BANDAS.map(b=>`<option ${b===evo.banda?"selected":""}>${b}</option>`).join("")}</select></label></div>`;
  if(evo.fonte==="inmet"||evo.fonte==="cptec"){
   const nac=(data.nacionais||[]).filter(n=>n.source===evo.fonte&&n.forecast_date===evo.dia);
@@ -169,39 +214,28 @@ function renderEvolucao(){
   h+=nac.length?nac.map(n=>`<div class="linha"><span>${esc(n.period||"dia")}<br><span class="nota">${esc(condPt(n.condition)||"")}</span></span>
    <span class="pts">${n.min_c??"—"}° / ${n.max_c??"—"}°</span></div>`).join(""):`<p class="nota">Sem previsão neste dia.</p>`;
   h+=`<p class="nota">Aconteceu: ${relato?"relato registrado":"consenso assumido"}.</p>`;
-  return h;
+  hoverAtual=null;return h;
  }
- const bandas=evo.banda==="todas"?BANDAS:[evo.banda];
- const serie=((ev.series||{})[place]||{})[evo.fonte]||{};
- const porHora={};
- for(const banda of bandas)for(const row of(serie[banda]||[]))
-  if(row[0].startsWith(evo.dia))(porHora[row[0]]??={})[banda]=row;
- const ac=(ev.aconteceu||{})[place]||{};
  const horas=Array.from({length:24},(_,i)=>`${evo.dia}T${String(i).padStart(2,"0")}:00:00-03:00`);
- const pontos=[];
- for(const banda of bandas)for(const t of horas){const r=porHora[t]?.[banda];const v=r?valorVar(r):null;
-  if(v!=null)pontos.push(v)}
- for(const t of horas){const v=valorAconteceu(ac[t]);if(v!=null)pontos.push(v)}
- if(pontos.length){const W=640,H=190,pad=30;let lo=Math.min(...pontos),hi=Math.max(...pontos);
-  if(hi-lo<2){hi+=1;lo-=1}
-  const X=i=>pad+i*(W-2*pad)/23,Y=v=>H-pad-(v-lo)*(H-2*pad)/(hi-lo);
-  let svg=`<svg viewBox="0 0 ${W} ${H}">`;
-  bandas.forEach((banda,bi)=>{const pts=horas.map((t,i)=>{const r=porHora[t]?.[banda];const v=r?valorVar(r):null;
-    return v==null?"":`${X(i)},${Y(v)}`}).filter(Boolean).join(" ");
-   if(pts)svg+=`<polyline points="${pts}" fill="none" stroke="${CORES[BANDAS.indexOf(banda)]}" stroke-width="2"/>`});
-  const ptsAc=horas.map((t,i)=>{const v=valorAconteceu(ac[t]);return v==null?"":`${X(i)},${Y(v)}`}).filter(Boolean).join(" ");
-  if(ptsAc)svg+=`<polyline points="${ptsAc}" fill="none" stroke="var(--text)" stroke-width="2.5" stroke-dasharray="5 4"/>`;
-  svg+=`</svg>`;
-  h+=svg+`<div class="legenda">${bandas.map(b=>`<span><i style="background:${CORES[BANDAS.indexOf(b)]}"></i>${b}</span>`).join("")}
-   <span><i class="aconteceu"></i>aconteceu</span></div>`;
+ const ac=(ev.aconteceu||{})[place]||{};
+ const bandas=evo.banda==="todas"?BANDAS:[evo.banda];
+ let series=[],colunas=[];
+ if(evo.fonte==="todas"){
+  const fontes=Object.keys(((ev.series||{})[place])||{});
+  for(const f of fontes){const serie=((ev.series||{})[place]||{})[f]||{};
+   const valores=horas.map(t=>{for(const b of bandas){const r=(serie[b]||[]).find(r=>r[0]===t);if(r)return valorVar(r)}return null});
+   if(valores.some(v=>v!=null)){series.push({nome:f,cor:CORES_FONTE[f]||"#ccc",valores});colunas.push(f)}}
+ }else{
+  const serie=((ev.series||{})[place]||{})[evo.fonte]||{};
+  for(const b of bandas){const valores=horas.map(t=>{const r=(serie[b]||[]).find(r=>r[0]===t);return r?valorVar(r):null});
+   if(valores.some(v=>v!=null)){series.push({nome:"Previu "+b+" antes",cor:CORES[BANDAS.indexOf(b)],valores});colunas.push(b)}}
  }
- h+=`<div class="tabela-wrap"><table><thead><tr><th>Hora</th>${bandas.map(b=>`<th>${b}</th>`).join("")}<th>Aconteceu</th></tr></thead><tbody>`
-  +horas.map(t=>{const a=ac[t];const va=valorAconteceu(a);
-   return`<tr><td>${horaFmt(t)}</td>${bandas.map(b=>{const r=porHora[t]?.[b];const v=r?valorVar(r):null;
-    return`<td title="${r?esc(condPt(r[5])||"")+" · coletado "+quando(r[6]):""}">${v==null?"—":num(v,evo.variavel==="chuva_mm"?1:0)}</td>`}).join("")}
-   <td>${va==null?"—":num(va,evo.variavel==="chuva_mm"?1:0)}${a?` <span class="nota">${a.origem==="relato"?"relato":"consenso"}</span>`:""}
-   ${a?.chuva_relato?`<br><span class="nota">${esc(a.chuva_relato.replaceAll("_"," "))}</span>`:""}
-   ${a?.sensacao_relato?`<br><span class="nota">${esc(a.sensacao_relato)}</span>`:""}</td></tr>`}).join("")
+ h+=grafico(series,horas,ac);
+ hoverAtual={series,horas,ac};
+ h+=`<div class="tabela-wrap"><table><thead><tr><th>Hora</th>${colunas.map(c=>`<th>${esc(c)}</th>`).join("")}<th>Aconteceu</th></tr></thead><tbody>`
+  +horas.map((t,i)=>{const a=ac[t];const va=valorAconteceu(a);
+   return`<tr><td>${horaFmt(t)}</td>${series.map(sr=>`<td>${sr.valores[i]==null?"—":num(sr.valores[i],evo.variavel==="chuva_mm"?1:0)}</td>`).join("")}
+   <td>${va==null?"—":num(va,evo.variavel==="chuva_mm"?1:0)}${a?` <span class="nota">${a.origem==="relato"?"relato":"consenso"}</span>`:""}</td></tr>`}).join("")
   +`</tbody></table></div>`;
  return h;
 }
@@ -222,7 +256,11 @@ function renderPainel(){
  p.innerHTML=tab==="ranking"?renderRanking():tab==="evolucao"?renderEvolucao():renderRelatos();
  const f=$("focal");if(f)f.onchange=()=>{focal=f.value;renderPainel()};
  const bind=(id,key)=>{const el=$(id);if(el)el.onchange=()=>{evo[key]=el.value;renderPainel()}};
- bind("evo-dia","dia");bind("evo-fonte","fonte");bind("evo-var","variavel");bind("evo-banda","banda");
+ const diaEl=$("evo-dia");if(diaEl)diaEl.onchange=()=>{if(diaEl.value){evo.dia=diaEl.value;renderPainel()}};
+ const ant=$("evo-ant"),seg=$("evo-seg");const diasEv=(data.evolucao||{}).dias||[];
+ if(ant)ant.onclick=()=>{evo.dia=diasEv[diasEv.indexOf(evo.dia)-1];renderPainel()};
+ if(seg)seg.onclick=()=>{evo.dia=diasEv[diasEv.indexOf(evo.dia)+1];renderPainel()};bind("evo-fonte","fonte");bind("evo-var","variavel");bind("evo-banda","banda");
+ if(hoverAtual)ligarHover(hoverAtual.series,hoverAtual.horas,hoverAtual.ac);
  const lug=$("evo-lugar");if(lug)lug.onchange=()=>{place=lug.value;
   document.querySelectorAll("[data-place]").forEach(x=>x.classList.toggle("on",x.dataset.place===place));render()};
 }

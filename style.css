@@ -68,3 +68,16 @@ form .linha-form{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
 .precisao label{display:inline-flex;align-items:center;gap:.3rem;margin:0;font-weight:500}
 .precisao input{width:auto;margin:0;flex:none}
 .precisao span{color:var(--muted)}
+
+.grafico-wrap{position:relative;background:var(--card);border:1px solid var(--line);border-radius:.8rem;padding:.4rem}
+.grafico .grade{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4}
+.grafico .eixo{fill:var(--muted);font-size:11px}
+.grafico .relato-linha{stroke:#37c978;stroke-width:2}
+.grafico .relato-txt{fill:#37c978;font-size:11px}
+.grafico .hover-linha{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.tooltip{position:absolute;top:.6rem;transform:translateX(-10%);background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.5rem .65rem;font-size:.8rem;box-shadow:var(--shadow);pointer-events:none;z-index:3;white-space:nowrap}
+.tooltip i{display:inline-block;width:.7rem;height:.2rem;border-radius:99px;vertical-align:middle;margin-right:.3rem}
+.tooltip i.aconteceu{background:var(--text)}
+.dia-sel{display:inline-flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.dia-sel input[type=date]{font:inherit;padding:.42rem .55rem;border:1px solid var(--line);border-radius:.6rem;background:var(--card);color:var(--text)}
+button.mini:disabled{opacity:.45;cursor:default}
