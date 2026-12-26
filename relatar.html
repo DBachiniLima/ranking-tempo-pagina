@@ -1,18 +1,15 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Relatar o tempo</title><link rel="stylesheet" href="style.css?v=20261226g"><script src="senha.js"></script></head>
+<title>Relatar o tempo</title><link rel="stylesheet" href="style.css?v=20261226h"><script src="senha.js"></script></head>
 <body><main><section class="card"><h1>Relatar o tempo onde estou</h1>
 <form id="f">
 <label>Lugar <select name="place"><option value="centro">Centro</option><option value="conquista">Conquista</option></select></label>
-<div class="linha-form" role="radiogroup" aria-label="Tipo de relato">
-<label class="check"><input type="radio" name="modo" value="observed" checked> Vi agora</label>
-<label class="check"><input type="radio" name="modo" value="guaranteed"> Fato garantido, não sei a hora</label></div>
-<div id="obs"><label>Quando <input id="observed_at" type="datetime-local"></label>
-<label class="check"><input type="checkbox" id="aprox"> Não sei a hora exata</label>
-</div>
+<label>Modo <select id="modo" name="modo"><option value="observed">Vi agora</option><option value="guaranteed">Fato garantido</option></select></label>
+<div id="obs"><label>Quando <input id="observed_at" type="datetime-local"></label></div>
 <div id="jan" hidden><div class="linha-form">
 <label>Desde <input id="window_start" type="datetime-local"></label>
 <label>Até <input id="window_end" type="datetime-local"></label></div></div>
+<label class="check"><input type="checkbox" id="aprox"> Não sei quando começou / não sei os horários exatos</label>
 <label>Chuva <select name="rain"><option value="">não sei/não vi</option>
 <option value="sem_chuva">sem chuva</option><option value="chuvisco_intermitente">chuvisco intermitente</option>
 <option value="garoa">garoa</option><option value="fraca">chuva fraca</option>
@@ -31,10 +28,10 @@
 const $=id=>document.getElementById(id),aprox=$("aprox");
 const agora=new Date();agora.setMinutes(agora.getMinutes()-agora.getTimezoneOffset());
 $("observed_at").value=agora.toISOString().slice(0,16);
-const modo=()=>document.querySelector("[name=modo]:checked").value;
+const modo=()=>$("modo").value;
 const atualiza=()=>{const g=modo()==="guaranteed";$("obs").hidden=g;$("jan").hidden=!g;
 };
-document.querySelectorAll("[name=modo]").forEach(r=>r.onchange=atualiza);
+$("modo").onchange=atualiza;
 atualiza();
 document.getElementById("f").onsubmit=e=>{e.preventDefault();
  const v=Object.fromEntries(new FormData(e.target));const erro=document.getElementById("erro");
@@ -43,8 +40,9 @@ document.getElementById("f").onsubmit=e=>{e.preventDefault();
   if(!v.window_start||!v.window_end||v.window_end<=v.window_start){erro.textContent="Confira desde/até.";return false}
   if(new Date(v.window_end)-new Date(v.window_start)>7*864e5){erro.textContent="Janela máxima: 7 dias.";return false}
   return true};
+ if(aprox.checked)v.hora_aproximada=true;
  if(modo()==="guaranteed"){v.kind="guaranteed";if(!janela("window_start","window_end"))return;
- }else{v.kind="observed";if(aprox.checked)v.hora_aproximada=true;v.observed_at=iso($("observed_at").value);
+ }else{v.kind="observed";v.observed_at=iso($("observed_at").value);
   if(!v.observed_at){erro.textContent="Informe quando.";return}}
  for(const k of["rain","sky","sensation","guess","note"])if(!v[k])delete v[k];
  if(v.temperature_c)v.temperature_c=Number(v.temperature_c);else delete v.temperature_c;
