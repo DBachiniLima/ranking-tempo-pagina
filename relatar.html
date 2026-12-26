@@ -1,12 +1,11 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Relatar o tempo</title><link rel="stylesheet" href="style.css?v=20261226d"><script src="senha.js"></script></head>
+<title>Relatar o tempo</title><link rel="stylesheet" href="style.css?v=20261226e"><script src="senha.js"></script></head>
 <body><main><section class="card"><h1>Relatar o tempo onde estou</h1>
 <form id="f">
 <label>Lugar <select name="place"><option value="centro">Centro</option><option value="conquista">Conquista</option></select></label>
-<label>Tipo <select name="kind" id="kind"><option value="observed">Vi agora / sei a hora</option>
-<option value="guaranteed">Fato garantido, não sei a hora</option></select></label>
 <div id="obs"><label>Quando <input name="observed_at" type="datetime-local"></label></div>
+<label class="check"><input type="checkbox" id="aprox"> Não sei a hora exata / hora aproximada</label>
 <div id="jan" hidden><div class="linha-form">
 <label>Desde <input name="window_start" type="datetime-local"></label>
 <label>Até <input name="window_end" type="datetime-local"></label></div></div>
@@ -25,14 +24,14 @@
 <p class="nota" id="erro"></p><button>Guardar relato</button> <button type="submit" id="baixar" class="sec">Baixar JSON</button></form>
 <div class="acoes"><a class="sec" href="index.html">← Voltar</a></div></section></main>
 <script>
-const kind=document.getElementById("kind");
+const aprox=document.getElementById("aprox");
 const agora=new Date();agora.setMinutes(agora.getMinutes()-agora.getTimezoneOffset());
 document.querySelector("[name=observed_at]").value=agora.toISOString().slice(0,16);
-kind.onchange=()=>{const g=kind.value==="guaranteed";
- document.getElementById("obs").hidden=g;document.getElementById("jan").hidden=!g};
+aprox.onchange=()=>{document.getElementById("obs").hidden=aprox.checked;document.getElementById("jan").hidden=!aprox.checked};
 document.getElementById("f").onsubmit=e=>{e.preventDefault();
  const v=Object.fromEntries(new FormData(e.target));const erro=document.getElementById("erro");
  const iso=x=>x?new Date(x).toISOString():null;
+ v.kind=aprox.checked?"guaranteed":"observed";delete v.aprox;
  if(v.kind==="guaranteed"){v.window_start=iso(v.window_start);v.window_end=iso(v.window_end);delete v.observed_at;
   if(!v.window_start||!v.window_end||v.window_end<=v.window_start){erro.textContent="Confira desde/até.";return}
   if(new Date(v.window_end)-new Date(v.window_start)>7*864e5){erro.textContent="Janela máxima: 7 dias.";return}
