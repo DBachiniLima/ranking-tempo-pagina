@@ -1,28 +1,27 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ajustes de sensibilidade</title><link rel="stylesheet" href="style.css?v=20261226b"><script src="senha.js"></script></head>
+<title>Ajustes</title><link rel="stylesheet" href="style.css?v=20261226c"><script src="senha.js"></script></head>
 <body><main><section class="card"><h1>Ajustes de sensibilidade</h1>
-<p>Existe só nesta versão GitHub. Como a página é estática e sem token de
-escrita, salvar aqui gera o arquivo <code>settings.json</code>: commite ele na
-raiz do repositório e o próximo workflow aplica no Turso (tabela settings).</p>
 <form id="f">
 <label>Frio até (°C) <input name="frio_ate" type="number" step="0.5" value="16"></label>
 <label>Fresco até (°C) <input name="fresco_ate" type="number" step="0.5" value="18"></label>
-<label>Calça leve até / limite da bermuda (°C) <input name="bermuda_limite" type="number" step="0.5" value="21"></label>
+<label>Calça leve até (°C) <input name="calca_leve_ate" type="number" step="0.5" value="21"></label>
+<label>Limite da bermuda (°C) <input name="bermuda_limite" type="number" step="0.5" value="21"></label>
 <label>Quente até (°C) <input name="quente_ate" type="number" step="0.5" value="28"></label>
 <label>Suporte mínimo p/ afirmar chuva (0–1) <input name="afirmar_suporte_min" type="number" step="0.05" min="0" max="1" value="0.5"></label>
-<label>Divergência p/ precaução guarda-chuva (0–1) <input name="precaucao_divergencia" type="number" step="0.05" min="0" max="1" value="0.35"></label>
-<label>Lugar padrão <select name="lugar_padrao"><option>centro</option><option>conquista</option></select></label>
+<label>Divergência p/ precaução (0–1) <input name="precaucao_divergencia" type="number" step="0.05" min="0" max="1" value="0.35"></label>
+<label>Lugar padrão <select name="lugar_padrao"><option value="centro">Centro</option><option value="conquista">Conquista</option></select></label>
 <button>Baixar settings.json</button></form>
 <div class="acoes"><a class="sec" href="index.html">← Voltar</a></div></section></main>
 <script>
-document.getElementById("f").onsubmit = e => {
-  e.preventDefault();
-  const v = Object.fromEntries(new FormData(e.target));
-  ["frio_ate","fresco_ate","bermuda_limite","quente_ate","afirmar_suporte_min","precaucao_divergencia"]
-    .forEach(k => v[k] = Number(v[k]));
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(v, null, 1)], {type:"application/json"}));
-  a.download = "settings.json"; a.click();
-};
+fetch("data/resumo.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{const s=d.settings||{};
+ const f={...(s.sensacao_faixas||{}),...(s.chuva_sensibilidade||{}),lugar_padrao:s.lugar_padrao};
+ for(const[k,v]of Object.entries(f)){const el=document.querySelector(`[name="${k}"]`);if(el&&v!=null)el.value=v}}).catch(()=>{});
+document.getElementById("f").onsubmit=e=>{e.preventDefault();
+ const v=Object.fromEntries(new FormData(e.target));
+ ["frio_ate","fresco_ate","calca_leve_ate","bermuda_limite","quente_ate","afirmar_suporte_min","precaucao_divergencia"]
+ .forEach(k=>v[k]=Number(v[k]));
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(v,null,1)],{type:"application/json"}));
+ a.download="settings.json";a.click();};
 </script></body></html>

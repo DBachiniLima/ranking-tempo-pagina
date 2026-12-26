@@ -1,32 +1,46 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Relatar o tempo</title><link rel="stylesheet" href="style.css?v=20261226b"><script src="senha.js"></script></head>
+<title>Relatar o tempo</title><link rel="stylesheet" href="style.css?v=20261226c"><script src="senha.js"></script></head>
 <body><main><section class="card"><h1>Relatar o tempo onde estou</h1>
-<p>Vocabulário fechado, do jeito que você fala. Salvar gera um arquivo JSON:
-commite em <code>relatos/</code> e o próximo workflow ingere como relato oficial.
-Palpite é só nota, nunca pontua. Chuvisco intermitente não conta como chuva.</p>
 <form id="f">
-<label>Lugar <select name="place"><option>centro</option><option>conquista</option></select></label>
+<label>Lugar <select name="place"><option value="centro">Centro</option><option value="conquista">Conquista</option></select></label>
+<label>Tipo <select name="kind" id="kind"><option value="observed">Vi agora / sei a hora</option>
+<option value="guaranteed">Fato garantido, não sei a hora</option></select></label>
+<div id="obs"><label>Quando <input name="observed_at" type="datetime-local"></label></div>
+<div id="jan" hidden><div class="linha-form">
+<label>Desde <input name="window_start" type="datetime-local"></label>
+<label>Até <input name="window_end" type="datetime-local"></label></div></div>
 <label>Chuva <select name="rain"><option value="">não sei/não vi</option>
 <option value="sem_chuva">sem chuva</option><option value="chuvisco_intermitente">chuvisco intermitente</option>
 <option value="garoa">garoa</option><option value="fraca">chuva fraca</option>
 <option value="chuva">chuva</option><option value="forte">chuva forte</option>
 <option value="pancadas">pancadas</option></select></label>
-<label>Céu <select name="sky"><option value="">não vi</option><option>aberto</option>
-<option>nuvens</option><option>fechado</option></select></label>
+<label>Céu <select name="sky"><option value="">não vi</option><option value="aberto">aberto</option>
+<option value="nuvens">nuvens / nublado com sol</option><option value="fechado">fechado</option></select></label>
 <label>Sensação <select name="sensation"><option value="">—</option><option>frio</option>
-<option>agradável</option><option>quente</option><option>abafado</option></select></label>
-<label>Quando <input name="observed_at" type="datetime-local" required></label>
-<label>Palpite (opcional, só nota) <input name="guess" placeholder="Ex.: não chove ao meio-dia"></label>
+<option>fresco</option><option>agradável</option><option>quente</option><option>abafado</option></select></label>
+<label>Temperatura vista (°C, opcional) <input name="temperature_c" type="number" step="0.1"></label>
+<label>Palpite (opcional) <input name="guess" placeholder="Ex.: Não chove ao meio-dia."></label>
 <label>Nota <input name="note"></label>
-<button>Baixar relato JSON</button></form>
+<p class="nota" id="erro"></p><button>Baixar relato JSON</button></form>
 <div class="acoes"><a class="sec" href="index.html">← Voltar</a></div></section></main>
 <script>
+const kind=document.getElementById("kind");
+const agora=new Date();agora.setMinutes(agora.getMinutes()-agora.getTimezoneOffset());
+document.querySelector("[name=observed_at]").value=agora.toISOString().slice(0,16);
+kind.onchange=()=>{const g=kind.value==="guaranteed";
+ document.getElementById("obs").hidden=g;document.getElementById("jan").hidden=!g};
 document.getElementById("f").onsubmit=e=>{e.preventDefault();
- const v=Object.fromEntries(new FormData(e.target));
- for(const k of ["rain","sky","sensation","guess","note"]) if(!v[k]) delete v[k];
- v.kind="observed"; v.observed_at=new Date(v.observed_at).toISOString();
+ const v=Object.fromEntries(new FormData(e.target));const erro=document.getElementById("erro");
+ const iso=x=>x?new Date(x).toISOString():null;
+ if(v.kind==="guaranteed"){v.window_start=iso(v.window_start);v.window_end=iso(v.window_end);delete v.observed_at;
+  if(!v.window_start||!v.window_end||v.window_end<=v.window_start){erro.textContent="Confira desde/até.";return}
+  if(new Date(v.window_end)-new Date(v.window_start)>7*864e5){erro.textContent="Janela máxima: 7 dias.";return}
+ }else{v.observed_at=iso(v.observed_at);delete v.window_start;delete v.window_end;
+  if(!v.observed_at){erro.textContent="Informe quando.";return}}
+ for(const k of["rain","sky","sensation","guess","note"])if(!v[k])delete v[k];
+ if(v.temperature_c)v.temperature_c=Number(v.temperature_c);else delete v.temperature_c;
  const a=document.createElement("a");
  a.href=URL.createObjectURL(new Blob([JSON.stringify(v,null,1)],{type:"application/json"}));
- a.download="relato-"+v.observed_at.slice(0,16).replace(/[:T]/g,"-")+".json";a.click();};
+ a.download="relato-"+(v.observed_at||v.window_end).slice(0,16).replace(/[:T]/g,"-")+".json";a.click();};
 </script></body></html>

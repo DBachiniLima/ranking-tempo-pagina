@@ -1,115 +1,238 @@
-
-let data=null,place="centro",tab="ranking";
+let data=null,place="centro",tab="ranking",fonte="consenso",detalheAberto=false;
+let evo={dia:null,fonte:"icon",variavel:"temperatura",banda:"todas"},focal="weather.com";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pct=v=>v==null?"—":Math.round(v*100)+"%";
+const num=(v,d=1)=>v==null?"—":Number(v).toFixed(d).replace(".",",");
 const horaFmt=t=>{const d=new Date(t);let h=d.getHours(),ap=h>=12?"PM":"AM";h=h%12||12;return h+" "+ap};
 const quando=t=>t?new Date(t).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"numeric",minute:"2-digit",hour12:true}):"";
 const ceuNome=c=>["céu aberto","poucas nuvens","nublado","céu fechado"][c]||"céu sem dado";
-const icone=a=>a.chuva_afirmada?"🌧️":a.ceu_categoria===0?"☀️":a.ceu_categoria===1?"🌤️":a.ceu_categoria===2?"⛅":"☁️";
-function melhor(campo){
-  const f=(((data.placar_oficial||{})[place]||{})[campo])||{};
-  const ent=Object.entries(f).filter(([,v])=>v.nota!=null&&!v.amostra_pequena)
-    .sort((x,y)=>y[1].nota-x[1].nota);
-  return ent[0]||Object.entries(f).sort((x,y)=>(y[1].nota||0)-(x[1].nota||0))[0];
-}
-function cartao(rotulo,campo,sub){
-  const m=melhor(campo);
-  if(!m)return `<div class="melhor"><div class="rot">${rotulo}</div><div class="fonte">acumulando</div><div class="pts">${sub}</div></div>`;
-  const[s,v]=m;
-  return `<div class="melhor"><div class="rot">${rotulo}</div><div class="fonte">${esc(s)}</div>
-  <div class="pts">${v.points.toFixed(1).replace(".",",")} de ${Math.round(v.total)} pts<br>${v.n} avaliações</div></div>`;
-}
+const BANDAS=["0-3h","3-6h","6-12h","12-24h","1-2d","2-3d","3-5d","5-7d"];
+const CORES=["#5db2f0","#f0a35d","#7dd87d","#e06c9f","#b48ce0","#e0d264","#64d8cb","#f06464"];
+const COND={"clear":"céu aberto","sunny":"sol","cloudy":"nublado","mostly cloudy":"muito nublado",
+"partly cloudy":"parcialmente nublado","few clouds":"poucas nuvens","scattered clouds":"nuvens esparsas",
+"overcast":"céu fechado","light rain":"chuva leve","moderate rain":"chuva moderada","heavy rain":"chuva forte",
+"rain":"chuva","drizzle":"garoa","thunderstorms":"trovoadas","thunderstorm":"trovoada",
+"patchy rain nearby":"chuva irregular nas proximidades","patchy rain possible":"possibilidade de chuva irregular"};
+function condPt(c){if(!c)return"";const k=String(c).trim().toLowerCase();return COND[k]||c}
+function icone(cond,chuva){const c=String(cond||"").toLowerCase();
+ if(chuva||/chuva|rain|trovo|thunder|garoa|drizzle/.test(c))return"🌧️";
+ if(/aberto|clear|sunny|sol/.test(c))return"☀️";
+ if(/poucas|parcial|partly|few|scattered/.test(c))return"🌤️";
+ if(/fechado|overcast/.test(c))return"☁️";return"⛅"}
+function fontesDisponiveis(){const L=(data.lugares||{})[place]||{};
+ return["consenso",...Object.keys(L.fontes||{}).sort()]}
+function nomeFonte(f){return f==="consenso"?"Consenso ponderado v1 provisória":f}
+function melhor(campo){const f=(((data.placar_oficial||{})[place]||{})[campo])||{};
+ const ent=Object.entries(f).filter(([,v])=>v.nota!=null&&!v.amostra_pequena).sort((x,y)=>y[1].nota-x[1].nota);
+ return ent[0]||Object.entries(f).sort((x,y)=>(y[1].nota||0)-(x[1].nota||0))[0]}
+function cartao(rotulo,campo){const m=melhor(campo);
+ if(!m)return`<div class="melhor"><div class="rot">${rotulo}</div><div class="fonte">acumulando</div></div>`;
+ const[s,v]=m;return`<div class="melhor"><div class="rot">${rotulo}</div><div class="fonte">${esc(s)}</div>
+ <div class="pts">${num(v.points)} de ${Math.round(v.total)} pts<br>${v.n} avaliações</div></div>`}
+function posicaoFonte(f){const g=(((data.placar_oficial||{})[place]||{}).geral)||{};
+ const ent=Object.entries(g).filter(([,v])=>!v.amostra_pequena).sort((x,y)=>y[1].nota-x[1].nota);
+ const i=ent.findIndex(([s])=>s===f);return i<0?null:i+1}
 function render(){
-  const L=(data.lugares||{})[place]||{},a=L.agora||null;
-  $("when").textContent=data.gerado_em?"atualizado "+quando(data.gerado_em):"";
-  if(!a||a.temperatura_c==null){
-    $("agora").innerHTML=`<div class="vazio"><div class="big">🌦️</div>
-      <p><b>Aguardando a próxima coleta.</b><br>A coleta roda de hora em hora no GitHub;
-      assim que o resumo novo chegar, temperatura, próximas horas e placar aparecem aqui.</p></div>`;
-    $("horas").innerHTML="";$("dia").textContent="";$("melhores").innerHTML="";
-  }else{
-    const cond=a.chuva_afirmada?"chuva":ceuNome(a.ceu_categoria)+(a.chuva_divergencia?", fontes divergem na chuva":", sem chuva");
-    $("agora").innerHTML=`<div class="agora"><div class="temp">${Math.round(a.temperatura_c)}<small>°</small></div>
-      <div class="side"><div class="cond">${icone(a)} ${esc(cond)}</div>
-      <div class="minmax">mín <b>${L.min_hoje==null?"—":Math.round(L.min_hoje)+"°"}</b> · máx <b>${L.max_hoje==null?"—":Math.round(L.max_hoje)+"°"}</b> hoje</div>
-      <div class="detail">suporte de chuva ${pct(a.chuva_suporte)} · ${L.nuvens_pct==null?"":Math.round(L.nuvens_pct)+"% de nuvens · "}consenso ponderado v1 provisória, temperatura é estimativa de consulta</div>
-      </div></div>`;
-    $("horas").innerHTML=(L.horas||[]).slice(0,6).map(h=>
-      `<div class="hora"><div class="h">${horaFmt(h.target_at)}</div>
-       <div class="t">${h.temperatura_c==null?"—":Math.round(h.temperatura_c)+"°"}</div>
-       <div class="r">${pct(h.chuva_suporte)} chuva</div></div>`).join("");
-    $("dia").innerHTML=L.previsao_do_dia?`<b>Previsão para o dia</b> · ${esc(L.previsao_do_dia)}`:"";
-    $("melhores").innerHTML=cartao("Melhor geral","geral","sensação e chuva ×2")
-      +cartao("Melhor em sensação","sensacao","céu e sol")
-      +cartao("Melhor em chuva","chuva","previsão de chuva");
-  }
-  const alertasVistos=new Set();
-  const alertas=(data.alertas_contexto||[]).filter(x=>{
-    const chave=[x.title,x.body,x.source_label].map(v=>String(v||"").trim().replace(/\s+/g," ").toLowerCase()).join("|");
-    if(alertasVistos.has(chave))return false;
-    alertasVistos.add(chave);return true;});
-  $("alerta").innerHTML=alertas.map(x=>{
-    const fonte=String(x.source_label||"Defesa Civil").replace(/\s*\(contexto, não pontua\)\s*/g,"").trim();
-    const corpo=String(x.body||"").trim();
-    const periodo=[x.issued_at?"de "+quando(x.issued_at):"",x.valid_until?"até "+quando(x.valid_until):""]
-      .filter(Boolean).join(" ");
-    const extra=[x.severity,x.instructions||x.instrucoes,corpo&&corpo.toLowerCase()!==String(x.title||"").trim().toLowerCase()?corpo:""].filter(Boolean).join(" · ");
-    const linha=`⚠️ <b>${esc(x.title||"Aviso de risco")}</b>${periodo?" "+esc(periodo):""} - ${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(fonte)}</a>`:esc(fonte)}`;
-    return `<div class="alerta"${extra?` title="${esc(extra)}"`:""}>${linha}</div>`;
-  }).join("");
-  renderPainel();
-  $("rodape").textContent="Coleta horária no GitHub Actions, banco no Turso. Placar oficial só contra os relatos do Diego; sem texto de relato nesta página.";
+ const L=(data.lugares||{})[place]||{};
+ $("when").textContent=data.gerado_em?"atualizado "+quando(data.gerado_em):"";
+ const sel=$("fonte");const disp=fontesDisponiveis();
+ if(!disp.includes(fonte))fonte="consenso";
+ sel.innerHTML=disp.map(f=>`<option value="${esc(f)}" ${f===fonte?"selected":""}>${esc(nomeFonte(f))}</option>`).join("");
+ const padrao=localStorage.getItem("fontePadrao")||"consenso";
+ $("padrao").textContent=(fonte===padrao?"★":"☆")+" padrão";
+ let a,horas,min,max,cond,detail;
+ if(fonte==="consenso"){a=L.agora;horas=L.horas||[];min=L.min_hoje;max=L.max_hoje;
+  if(a){cond=a.chuva_afirmada?"chuva":ceuNome(a.ceu_categoria)+(a.chuva_divergencia?", fontes divergem na chuva":", sem chuva");
+   detail=`suporte de chuva ${pct(a.chuva_suporte)} · ${L.nuvens_pct==null?"":Math.round(L.nuvens_pct)+"% de nuvens · "}estimativa do consenso (consulta)`}
+ }else{const F=(L.fontes||{})[fonte]||{};a=F.agora;horas=F.horas||[];min=F.min_hoje;max=F.max_hoje;
+  if(a){cond=condPt(a.condition)||ceuNome(a.cloud_cover_pct==null?null:a.cloud_cover_pct<30?0:a.cloud_cover_pct<70?1:2);
+   detail=[a.rain_chance_pct!=null?Math.round(a.rain_chance_pct)+"% de chuva":null,
+    a.rain_mm!=null?num(a.rain_mm)+" mm":null,
+    a.cloud_cover_pct!=null?Math.round(a.cloud_cover_pct)+"% de nuvens":null,
+    a.humidity_pct!=null?Math.round(a.humidity_pct)+"% de umidade":null].filter(Boolean).join(" · ")}}
+ if(!a||(a.temperatura_c??a.temperature_c)==null){
+  $("agora").innerHTML=`<div class="vazio"><p>Aguardando a próxima coleta.</p></div>`;
+  $("horas").innerHTML="";$("dia").textContent="";$("melhores").innerHTML="";$("detalhe").innerHTML="";
+ }else{const temp=a.temperatura_c??a.temperature_c;
+  const chuva=fonte==="consenso"?a.chuva_afirmada:(a.rain_chance_pct>=50||a.rain_mm>=0.1);
+  $("agora").innerHTML=`<div class="agora"><div class="temp">${Math.round(temp)}<small>°</small></div>
+   <div class="side"><div class="cond">${icone(cond,chuva)} ${esc(cond)}</div>
+   <div class="minmax">mín <b>${min==null?"—":Math.round(min)+"°"}</b> · máx <b>${max==null?"—":Math.round(max)+"°"}</b> hoje</div>
+   <div class="detail">${esc(detail||"")} · ${esc(nomeFonte(fonte))} · ${place==="centro"?"Centro":"Conquista"}</div></div></div>`;
+  $("horas").innerHTML=horas.slice(0,6).map(h=>{const t=h.temperatura_c??h.temperature_c;
+   const r=h.chuva_suporte!=null?pct(h.chuva_suporte):h.rain_chance_pct!=null?Math.round(h.rain_chance_pct)+"%":"—";
+   return`<div class="hora"><div class="h">${horaFmt(h.target_at)}</div><div class="t">${t==null?"—":Math.round(t)+"°"}</div><div class="r">${r} chuva</div></div>`}).join("");
+  $("dia").innerHTML=L.previsao_do_dia?`<b>Previsão para o dia</b> · ${esc(L.previsao_do_dia)}`:"";
+  $("melhores").innerHTML=cartao("Melhor geral","geral")+cartao("Melhor em sensação","sensacao")+cartao("Melhor em chuva","chuva");
+  const pos=fonte==="consenso"?null:posicaoFonte(fonte);
+  const g=(((data.placar_oficial||{})[place]||{}).geral||{})[fonte];
+  $("detalhe").innerHTML=`<div class="detalhe">
+   <span>Coletado em ${quando((L.fontes||{})[fonte]?.coletado_em||L.coletado_em||data.gerado_em)}</span>
+   ${pos?`<span>${pos}º no geral em ${place==="centro"?"Centro":"Conquista"}</span>`:""}
+   ${g?`<span>${num(g.points)} de ${Math.round(g.total)} pts · ${g.n} avaliações</span>`:""}
+   ${fonte==="consenso"&&a.fontes?`<span>Fontes: ${esc(a.fontes.join(", "))}</span>`:""}
+   <span>Consenso v1 provisória (25/12/2026)</span></div>`;
+ }
+ const vistos=new Set();
+ const alertas=(data.alertas_contexto||[]).filter(x=>{const k=[x.title,x.body,x.source_label].join("|").toLowerCase();
+  if(vistos.has(k))return false;vistos.add(k);return true});
+ $("alerta").innerHTML=alertas.map(x=>{const fonteA=String(x.source_label||"Defesa Civil").replace(/\s*\(contexto, não pontua\)\s*/g,"").trim();
+  const periodo=[x.issued_at?"de "+quando(x.issued_at):"",x.valid_until?"até "+quando(x.valid_until):""].filter(Boolean).join(" ");
+  const extra=[x.severity,x.instructions||x.instrucoes,x.body].filter(Boolean).join(" · ");
+  return`<div class="alerta"${extra?` title="${esc(extra)}"`:""}>⚠️ <b>${esc(x.title||"Aviso de risco")}</b>${periodo?" "+esc(periodo):""} - ${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(fonteA)}</a>`:esc(fonteA)}</div>`}).join("");
+ renderPainel();
 }
-function listaPlacar(campo,titulo){
-  const f=(((data.placar_oficial||{})[place]||{})[campo])||{};
-  const ent=Object.entries(f).sort((x,y)=>(y[1].nota||0)-(x[1].nota||0));
-  if(!ent.length)return "";
-  return `<h2>${titulo}</h2>`+ent.map(([s,v])=>
-   `<div class="linha"><span><b>${esc(s)}</b>${v.amostra_pequena?' <span class="nota">amostra pequena</span>':""}</span>
-    <span class="pts">${v.points.toFixed(1).replace(".",",")}/${Math.round(v.total)} pts · ${v.n} avaliações</span></div>
-    <div class="bar"><i style="width:${Math.round((v.nota||0)*100)}%"></i></div>`).join("");
+function tabelaPlacar(placar,campo,titulo){
+ const f=((placar||{})[place]||{})[campo]||{};
+ const ent=Object.entries(f).sort((x,y)=>(y[1].nota||0)-(x[1].nota||0));
+ if(!ent.length)return"";
+ return`<h2>${titulo}</h2>`+ent.map(([s,v],i)=>`<div class="linha"><span>${i+1}. <b>${esc(s)}</b>${v.amostra_pequena?' <span class="nota">amostra pequena</span>':""}</span>
+  <span class="pts">${num(v.points)}/${Math.round(v.total)} pts · ${v.n} avaliações</span></div>
+  <div class="bar"><i style="width:${Math.round((v.nota||0)*100)}%"></i></div>`).join("");
+}
+function renderRanking(){
+ let h=tabelaPlacar(data.placar_oficial,"geral","Geral · sensação e chuva ×2")
+  +tabelaPlacar(data.placar_oficial,"sensacao","Sensação · céu/sol")
+  +tabelaPlacar(data.placar_oficial,"chuva","Chuva")
+  +tabelaPlacar(data.placar_oficial,"temperatura","Temperatura · consulta");
+ h+=tabelaPlacar(data.placar_contra_consenso,"geral","Contra o consenso · geral")
+  +tabelaPlacar(data.placar_contra_consenso,"sensacao","Contra o consenso · sensação")
+  +tabelaPlacar(data.placar_contra_consenso,"chuva","Contra o consenso · chuva");
+ const focais=Object.keys(data.cabeca_a_cabeca||{});
+ if(focais.length){if(!focais.includes(focal))focal=focais[0];
+  const cc=data.cabeca_a_cabeca[focal]||{};
+  h+=`<h2>Confronto no mesmo relógio</h2><label class="sel-linha">Fonte focal
+   <select id="focal">${focais.map(f=>`<option ${f===focal?"selected":""}>${esc(f)}</option>`).join("")}</select></label>`
+   +Object.entries(cc).sort((x,y)=>(y[1].nota||0)-(x[1].nota||0)).map(([s,v],i)=>
+    `<div class="linha"><span>${i+1}. <b>${esc(s)}</b></span><span class="pts">${num(v.points)}/${Math.round(v.total)} pts · ${v.n}</span></div>`).join("");
+ }
+ const est=((data.estratos_hora_do_dia||{})[place]||{});
+ for(const campo of["sensacao","chuva"]){const ent=Object.entries(est[campo]||{})
+   .sort((x,y)=>(y[1].nota_estratos||0)-(x[1].nota_estratos||0));
+  if(ent.length)h+=`<h2>Faixas do dia · ${campo==="chuva"?"chuva":"sensação"}</h2>`+ent.map(([s,v])=>
+   `<div class="linha"><span><b>${esc(s)}</b>${v.cobertura_parcial?' <span class="nota">cobertura parcial</span>':""}<br>
+    <span class="nota">${["madrugada","manha","tarde","noite"].map(b=>`${b} ${v.estratos[b]?num(v.estratos[b].nota,3)+" ("+v.estratos[b].n+")":"—"}`).join(" · ")}</span></span>
+    <span class="pts">${num(v.nota_estratos,3)}</span></div>`).join("");
+ }
+ const cob=Object.entries(data.ajuste_cobertura||{}).filter(([k])=>k.split("|")[1]===place);
+ if(cob.length)h+=`<h2>Ajuste de cobertura</h2>`+cob.sort((x,y)=>(y[1].nota_ajustada||0)-(x[1].nota_ajustada||0))
+  .map(([k,v])=>{const[s,,campo]=k.split("|");return`<div class="linha"><span><b>${esc(s)}</b> · ${esc(campo)}${v.esparsa?' <span class="nota">esparsa</span>':""}</span>
+   <span class="pts">${num(v.nota,3)} → ${num(v.nota_ajustada,3)} · ${v.n}</span></div>`}).join("");
+ const longo=Object.entries(data.longo_prazo||{}).filter(([k])=>k.split("|")[0]===place);
+ if(longo.length){h+=`<h2>Longo prazo</h2>`;
+  for(const banda of BANDAS.slice(4))for(const campo of["sensacao","chuva"]){
+   const ent=longo.filter(([k])=>k.split("|")[1]===campo&&k.split("|")[2]===banda)
+    .sort((x,y)=>(y[1].nota||0)-(x[1].nota||0));
+   if(ent.length)h+=`<h3>${banda} · ${campo==="chuva"?"chuva":"sensação"}</h3>`+ent.map(([k,v])=>
+    `<div class="linha"><span><b>${esc(k.split("|")[3])}</b>${v.acumulando?' <span class="nota">acumulando</span>':""}</span>
+     <span class="pts">${num(v.points)}/${Math.round(v.total)} pts · ${v.n}</span></div>`).join("");
+  }}
+ for(const fonteN of["inmet","cptec"]){const nac=(data.nacionais||[]).filter(n=>n.source===fonteN).slice(-12);
+  if(nac.length)h+=`<h2>${fonteN.toUpperCase()} · município inteiro</h2>`+nac.map(n=>
+   `<div class="linha"><span>${esc(n.forecast_date)} ${esc(n.period||"")}<br><span class="nota">${esc(condPt(n.condition)||"")}</span></span>
+    <span class="pts">${n.min_c??"—"}° / ${n.max_c??"—"}°${n.rain_chance_pct!=null?" · "+Math.round(n.rain_chance_pct)+"% chuva":""}</span></div>`).join("");
+ }
+ return h||`<div class="vazio"><p>Acumulando avaliações.</p></div>`;
+}
+function valorVar(row){return evo.variavel==="temperatura"?row[1]:evo.variavel==="chuva_chance"?row[2]:
+ evo.variavel==="chuva_mm"?row[3]:row[4]}
+function valorAconteceu(a){if(!a)return null;
+ return evo.variavel==="temperatura"?a.temperatura_c:evo.variavel==="chuva_chance"?
+ (a.chuva_suporte==null?null:a.chuva_suporte*100):evo.variavel==="chuva_mm"?null:
+ (a.ceu_categoria==null?null:[10,50,95][a.ceu_categoria])}
+function renderEvolucao(){
+ const ev=data.evolucao||{};const dias=ev.dias||[];
+ if(!dias.length)return`<div class="vazio"><p>Sem evolução ainda.</p></div>`;
+ if(!evo.dia||!dias.includes(evo.dia))evo.dia=dias[Math.min(14,dias.length-1)];
+ const fontesE=[...Object.keys(((ev.series||{})[place])||{}),"inmet","cptec"];
+ if(!fontesE.includes(evo.fonte))evo.fonte=fontesE[0]||"icon";
+ let h=`<h2>Previu × aconteceu</h2><div class="filtros">
+  <label>Dia <select id="evo-dia">${dias.map(d=>`<option ${d===evo.dia?"selected":""}>${d}</option>`).join("")}</select></label>
+  <label>Lugar <select id="evo-lugar"><option value="centro" ${place==="centro"?"selected":""}>Centro</option><option value="conquista" ${place==="conquista"?"selected":""}>Conquista</option></select></label>
+  <label>Fonte <select id="evo-fonte">${fontesE.map(f=>`<option ${f===evo.fonte?"selected":""}>${esc(f)}</option>`).join("")}</select></label>
+  <label>Variável <select id="evo-var">
+   <option value="temperatura" ${evo.variavel==="temperatura"?"selected":""}>temperatura</option>
+   <option value="chuva_chance" ${evo.variavel==="chuva_chance"?"selected":""}>chance de chuva</option>
+   <option value="chuva_mm" ${evo.variavel==="chuva_mm"?"selected":""}>chuva mm</option>
+   <option value="nuvens" ${evo.variavel==="nuvens"?"selected":""}>nuvens</option></select></label>
+  <label>Antecedência <select id="evo-banda"><option value="todas">todas</option>
+   ${BANDAS.map(b=>`<option ${b===evo.banda?"selected":""}>${b}</option>`).join("")}</select></label></div>`;
+ if(evo.fonte==="inmet"||evo.fonte==="cptec"){
+  const nac=(data.nacionais||[]).filter(n=>n.source===evo.fonte&&n.forecast_date===evo.dia);
+  const ac=Object.entries(((ev.aconteceu||{})[place])||{}).filter(([t])=>t.startsWith(evo.dia));
+  const relato=ac.find(([,a])=>a.origem==="relato");
+  h+=nac.length?nac.map(n=>`<div class="linha"><span>${esc(n.period||"dia")}<br><span class="nota">${esc(condPt(n.condition)||"")}</span></span>
+   <span class="pts">${n.min_c??"—"}° / ${n.max_c??"—"}°</span></div>`).join(""):`<p class="nota">Sem previsão neste dia.</p>`;
+  h+=`<p class="nota">Aconteceu: ${relato?"relato registrado":"consenso assumido"}.</p>`;
+  return h;
+ }
+ const bandas=evo.banda==="todas"?BANDAS:[evo.banda];
+ const serie=((ev.series||{})[place]||{})[evo.fonte]||{};
+ const porHora={};
+ for(const banda of bandas)for(const row of(serie[banda]||[]))
+  if(row[0].startsWith(evo.dia))(porHora[row[0]]??={})[banda]=row;
+ const ac=(ev.aconteceu||{})[place]||{};
+ const horas=Array.from({length:24},(_,i)=>`${evo.dia}T${String(i).padStart(2,"0")}:00:00-03:00`);
+ const pontos=[];
+ for(const banda of bandas)for(const t of horas){const r=porHora[t]?.[banda];const v=r?valorVar(r):null;
+  if(v!=null)pontos.push(v)}
+ for(const t of horas){const v=valorAconteceu(ac[t]);if(v!=null)pontos.push(v)}
+ if(pontos.length){const W=640,H=190,pad=30;let lo=Math.min(...pontos),hi=Math.max(...pontos);
+  if(hi-lo<2){hi+=1;lo-=1}
+  const X=i=>pad+i*(W-2*pad)/23,Y=v=>H-pad-(v-lo)*(H-2*pad)/(hi-lo);
+  let svg=`<svg viewBox="0 0 ${W} ${H}">`;
+  bandas.forEach((banda,bi)=>{const pts=horas.map((t,i)=>{const r=porHora[t]?.[banda];const v=r?valorVar(r):null;
+    return v==null?"":`${X(i)},${Y(v)}`}).filter(Boolean).join(" ");
+   if(pts)svg+=`<polyline points="${pts}" fill="none" stroke="${CORES[BANDAS.indexOf(banda)]}" stroke-width="2"/>`});
+  const ptsAc=horas.map((t,i)=>{const v=valorAconteceu(ac[t]);return v==null?"":`${X(i)},${Y(v)}`}).filter(Boolean).join(" ");
+  if(ptsAc)svg+=`<polyline points="${ptsAc}" fill="none" stroke="var(--text)" stroke-width="2.5" stroke-dasharray="5 4"/>`;
+  svg+=`</svg>`;
+  h+=svg+`<div class="legenda">${bandas.map(b=>`<span><i style="background:${CORES[BANDAS.indexOf(b)]}"></i>${b}</span>`).join("")}
+   <span><i class="aconteceu"></i>aconteceu</span></div>`;
+ }
+ h+=`<div class="tabela-wrap"><table><thead><tr><th>Hora</th>${bandas.map(b=>`<th>${b}</th>`).join("")}<th>Aconteceu</th></tr></thead><tbody>`
+  +horas.map(t=>{const a=ac[t];const va=valorAconteceu(a);
+   return`<tr><td>${horaFmt(t)}</td>${bandas.map(b=>{const r=porHora[t]?.[b];const v=r?valorVar(r):null;
+    return`<td title="${r?esc(condPt(r[5])||"")+" · coletado "+quando(r[6]):""}">${v==null?"—":num(v,evo.variavel==="chuva_mm"?1:0)}</td>`}).join("")}
+   <td>${va==null?"—":num(va,evo.variavel==="chuva_mm"?1:0)}${a?` <span class="nota">${a.origem==="relato"?"relato":"consenso"}</span>`:""}
+   ${a?.chuva_relato?`<br><span class="nota">${esc(a.chuva_relato.replaceAll("_"," "))}</span>`:""}
+   ${a?.sensacao_relato?`<br><span class="nota">${esc(a.sensacao_relato)}</span>`:""}</td></tr>`}).join("")
+  +`</tbody></table></div>`;
+ return h;
+}
+function renderRelatos(){
+ const r=(data.relatos_resumo||{})[place]||{n:0,chuva:{},ceu:{},sensacao:{},por_dia:{}};
+ const lista=(titulo,obj)=>Object.keys(obj||{}).length?`<h3>${titulo}</h3>`+
+  Object.entries(obj).sort((x,y)=>y[1]-x[1]).map(([k,v])=>
+  `<div class="linha"><span>${esc(k.replaceAll("_"," "))}</span><span class="pts">${v}</span></div>`).join(""):"";
+ const dias=Object.entries(r.por_dia||{}).sort().slice(-14);
+ return`<h2>Relatos · ${place==="centro"?"Centro":"Conquista"}</h2>
+  <p><b>${r.n||0}</b> relatos${r.ultimo?", último em "+quando(r.ultimo):""}.</p>
+  ${lista("Chuva",r.chuva)}${lista("Céu",r.ceu)}${lista("Sensação",r.sensacao)}
+  ${dias.length?`<h3>Por dia</h3>`+dias.map(([d,n])=>`<div class="linha"><span>${esc(d)}</span><span class="pts">${n}</span></div>`).join(""):""}
+  <div class="acoes"><a href="relatar.html">Relatar o tempo onde estou</a></div>`;
 }
 function renderPainel(){
-  const p=$("painel");
-  if(tab==="ranking"){
-    const nac=(data.nacionais||[]).slice(0,8).map(n=>
-      `<div class="linha"><span><b>${esc(String(n.source).toUpperCase())}</b> ${esc(n.forecast_date)} ${esc(n.period||"")}<br>
-       <span class="nota">${esc(n.condition||"")}</span></span>
-       <span class="pts">${n.min_c??"—"}° / ${n.max_c??"—"}°</span></div>`).join("");
-    p.innerHTML=(listaPlacar("geral","Geral · sensação e chuva ×2")
-      +listaPlacar("sensacao","Sensação · céu e sol")
-      +listaPlacar("chuva","Chuva")
-      +(nac?`<h2>INMET e CPTEC · município inteiro, separados</h2>${nac}`:""))
-      ||`<div class="vazio"><p>Acumulando avaliações contra relatos.</p></div>`;
-  }else if(tab==="evolucao"){
-    const hs=((data.lugares||{})[place]||{}).horas||[];
-    if(hs.length<2){p.innerHTML=`<div class="vazio"><p>Sem curva ainda — aguardando coleta.</p></div>`;return}
-    const W=640,H=180,pad=28;
-    const temps=hs.map(h=>h.temperatura_c).filter(v=>v!=null);
-    const lo=Math.min(...temps)-1,hi=Math.max(...temps)+1;
-    const X=i=>pad+i*(W-2*pad)/(hs.length-1),Y=v=>H-pad-(v-lo)*(H-2*pad)/(hi-lo);
-    const linha=hs.map((h,i)=>h.temperatura_c==null?"":`${X(i)},${Y(h.temperatura_c)}`).filter(Boolean).join(" ");
-    const chuva=hs.map((h,i)=>`<rect x="${X(i)-5}" y="${H-pad-(h.chuva_suporte||0)*(H-2*pad)}" width="10"
-      height="${(h.chuva_suporte||0)*(H-2*pad)}" fill="var(--rain)" opacity=".45" rx="2"/>`).join("");
-    p.innerHTML=`<h2>Próximas ${hs.length} horas · ${place==="centro"?"Centro":"Conquista"}</h2>
-      <svg viewBox="0 0 ${W} ${H}">${chuva}<polyline points="${linha}" fill="none" stroke="var(--accent)" stroke-width="2.5"/></svg>
-      <p class="nota">Linha: temperatura estimada do consenso (${Math.round(lo)}° a ${Math.round(hi)}°). Barras: suporte ponderado de chuva.</p>`;
-  }else{
-    const cont={};(data.relatos_contagem||[]).forEach(r=>cont[r.place]=r);
-    const c=cont[place]||{};
-    p.innerHTML=`<h2>Relatos · ${place==="centro"?"Centro":"Conquista"}</h2>
-      <p>${c.n?`<b>${c.n}</b> relatos registrados${c.ultimo?", último em "+quando(c.ultimo):""}.`:"Nenhum relato ainda neste lugar."}</p>
-      <p class="nota">Seu relato é a verdade de campo: o placar oficial só pontua contra ele.
-      O texto dos relatos não fica nesta página pública.</p>`;
-  }
+ const p=$("painel");
+ p.innerHTML=tab==="ranking"?renderRanking():tab==="evolucao"?renderEvolucao():renderRelatos();
+ const f=$("focal");if(f)f.onchange=()=>{focal=f.value;renderPainel()};
+ const bind=(id,key)=>{const el=$(id);if(el)el.onchange=()=>{evo[key]=el.value;renderPainel()}};
+ bind("evo-dia","dia");bind("evo-fonte","fonte");bind("evo-var","variavel");bind("evo-banda","banda");
+ const lug=$("evo-lugar");if(lug)lug.onchange=()=>{place=lug.value;
+  document.querySelectorAll("[data-place]").forEach(x=>x.classList.toggle("on",x.dataset.place===place));render()};
 }
 fetch("data/resumo.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{data=d;
-  place=(d.settings&&d.settings.lugar_padrao)||"centro";
-  document.querySelectorAll("[data-place]").forEach(b=>b.classList.toggle("on",b.dataset.place===place));
-  render();})
+ place=(d.settings&&d.settings.lugar_padrao)||"centro";
+ fonte=localStorage.getItem("fontePadrao")||"consenso";
+ document.querySelectorAll("[data-place]").forEach(b=>b.classList.toggle("on",b.dataset.place===place));
+ render();})
  .catch(()=>{data={lugares:{},placar_oficial:{}};render();});
 document.querySelectorAll("[data-place]").forEach(b=>b.onclick=()=>{place=b.dataset.place;
-  document.querySelectorAll("[data-place]").forEach(x=>x.classList.toggle("on",x===b));render();});
+ document.querySelectorAll("[data-place]").forEach(x=>x.classList.toggle("on",x===b));render();});
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;
-  document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("on",x===b));renderPainel();});
+ document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("on",x===b));renderPainel();});
+$("fonte").onchange=()=>{fonte=$("fonte").value;render()};
+$("padrao").onclick=()=>{localStorage.setItem("fontePadrao",fonte);render()};
+$("detalhe-btn").onclick=()=>{detalheAberto=!detalheAberto;$("detalhe").hidden=!detalheAberto;
+ $("detalhe-btn").textContent=(detalheAberto?"▾":"▸")+" Detalhe"};
