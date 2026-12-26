@@ -1,0 +1,32 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relatar o tempo</title><link rel="stylesheet" href="style.css"><script src="senha.js"></script></head>
+<body><main><h1>Relatar o tempo onde estou</h1>
+<p>Vocabulário fechado, do jeito que você fala. Salvar gera um arquivo JSON:
+commite em <code>relatos/</code> e o próximo workflow ingere como relato oficial.
+Palpite é só nota, nunca pontua. Chuvisco intermitente não conta como chuva.</p>
+<form id="f">
+<label>Lugar <select name="place"><option>centro</option><option>conquista</option></select></label>
+<label>Chuva <select name="rain"><option value="">não sei/não vi</option>
+<option value="sem_chuva">sem chuva</option><option value="chuvisco_intermitente">chuvisco intermitente</option>
+<option value="garoa">garoa</option><option value="fraca">chuva fraca</option>
+<option value="chuva">chuva</option><option value="forte">chuva forte</option>
+<option value="pancadas">pancadas</option></select></label>
+<label>Céu <select name="sky"><option value="">não vi</option><option>aberto</option>
+<option>nuvens</option><option>fechado</option></select></label>
+<label>Sensação <select name="sensation"><option value="">—</option><option>frio</option>
+<option>agradável</option><option>quente</option><option>abafado</option></select></label>
+<label>Quando <input name="observed_at" type="datetime-local" required></label>
+<label>Palpite (opcional, só nota) <input name="guess" placeholder="Ex.: não chove ao meio-dia"></label>
+<label>Nota <input name="note"></label>
+<button>Baixar relato JSON</button></form>
+<p><a href="index.html">Voltar</a></p></main>
+<script>
+document.getElementById("f").onsubmit=e=>{e.preventDefault();
+ const v=Object.fromEntries(new FormData(e.target));
+ for(const k of ["rain","sky","sensation","guess","note"]) if(!v[k]) delete v[k];
+ v.kind="observed"; v.observed_at=new Date(v.observed_at).toISOString();
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(v,null,1)],{type:"application/json"}));
+ a.download="relato-"+v.observed_at.slice(0,16).replace(/[:T]/g,"-")+".json";a.click();};
+</script></body></html>

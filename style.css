@@ -1,0 +1,8 @@
+body{font-family:system-ui,sans-serif;margin:1rem auto;max-width:44rem;padding:0 1rem;line-height:1.45}
+button{padding:.5rem 1rem;margin-right:.5rem;border-radius:.6rem}
+.temp{font-size:3.2rem;font-weight:700;line-height:1}
+.hora{padding:.25rem 0;border-bottom:1px solid #8884}
+.alerta{border:1px solid #c80;border-radius:.6rem;padding:.7rem;margin:.7rem 0}
+label{display:block;margin:.7rem 0}input,select{font-size:1rem;padding:.35rem}
+.nota{opacity:.75;font-size:.9rem}
+@media (prefers-color-scheme:dark){body{background:#111;color:#eee}}
