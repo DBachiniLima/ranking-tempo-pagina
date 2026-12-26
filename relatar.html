@@ -1,6 +1,6 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Relatar o tempo</title><link rel="stylesheet" href="style.css?v=20261226c"><script src="senha.js"></script></head>
+<title>Relatar o tempo</title><link rel="stylesheet" href="style.css?v=20261226d"><script src="senha.js"></script></head>
 <body><main><section class="card"><h1>Relatar o tempo onde estou</h1>
 <form id="f">
 <label>Lugar <select name="place"><option value="centro">Centro</option><option value="conquista">Conquista</option></select></label>
@@ -22,7 +22,7 @@
 <label>Temperatura vista (°C, opcional) <input name="temperature_c" type="number" step="0.1"></label>
 <label>Palpite (opcional) <input name="guess" placeholder="Ex.: Não chove ao meio-dia."></label>
 <label>Nota <input name="note"></label>
-<p class="nota" id="erro"></p><button>Baixar relato JSON</button></form>
+<p class="nota" id="erro"></p><button>Guardar relato</button> <button type="submit" id="baixar" class="sec">Baixar JSON</button></form>
 <div class="acoes"><a class="sec" href="index.html">← Voltar</a></div></section></main>
 <script>
 const kind=document.getElementById("kind");
@@ -40,7 +40,10 @@ document.getElementById("f").onsubmit=e=>{e.preventDefault();
   if(!v.observed_at){erro.textContent="Informe quando.";return}}
  for(const k of["rain","sky","sensation","guess","note"])if(!v[k])delete v[k];
  if(v.temperature_c)v.temperature_c=Number(v.temperature_c);else delete v.temperature_c;
- const a=document.createElement("a");
- a.href=URL.createObjectURL(new Blob([JSON.stringify(v,null,1)],{type:"application/json"}));
- a.download="relato-"+(v.observed_at||v.window_end).slice(0,16).replace(/[:T]/g,"-")+".json";a.click();};
+ const nome="relato-"+(v.observed_at||v.window_end).slice(0,16).replace(/[:T]/g,"-")+".json";
+ const texto=JSON.stringify(v,null,1);
+ if(e.submitter&&e.submitter.id==="baixar"){const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([texto],{type:"application/json"}));a.download=nome;a.click();return}
+ const url="https://github.com/DBachiniLima/ranking-do-tempo/new/main/relatos?filename="+encodeURIComponent(nome)+"&value="+encodeURIComponent(texto);
+ window.open(url,"_blank","noopener");erro.textContent="Abriu o GitHub com o relato preenchido: confira e clique em Commit changes para guardar.";};
 </script></body></html>

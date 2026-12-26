@@ -15,8 +15,9 @@ const COND={"clear":"céu aberto","sunny":"sol","cloudy":"nublado","mostly cloud
 "rain":"chuva","drizzle":"garoa","thunderstorms":"trovoadas","thunderstorm":"trovoada",
 "patchy rain nearby":"chuva irregular nas proximidades","patchy rain possible":"possibilidade de chuva irregular"};
 function condPt(c){if(!c)return"";const k=String(c).trim().toLowerCase();return COND[k]||c}
-function icone(cond,chuva){const c=String(cond||"").toLowerCase();
- if(chuva||/chuva|rain|trovo|thunder|garoa|drizzle/.test(c))return"🌧️";
+function icone(cond,chuva){const c=String(cond||"").toLowerCase().replace(/sem chuva|fontes divergem na chuva|possibilidade de chuva[^,]*/g,"");
+ if(chuva)return"🌧️";
+ if(/^(chuva|rain|trovo|thunder|garoa|drizzle)/.test(c.trim()))return"🌧️";
  if(/aberto|clear|sunny|sol/.test(c))return"☀️";
  if(/poucas|parcial|partly|few|scattered/.test(c))return"🌤️";
  if(/fechado|overcast/.test(c))return"☁️";return"⛅"}
@@ -74,9 +75,12 @@ function render(){
    ${fonte==="consenso"&&a.fontes?`<span>Fontes: ${esc(a.fontes.join(", "))}</span>`:""}
    <span>Consenso v1 provisória (25/12/2026)</span></div>`;
  }
- const vistos=new Set();
- const alertas=(data.alertas_contexto||[]).filter(x=>{const k=[x.title,x.body,x.source_label].join("|").toLowerCase();
-  if(vistos.has(k))return false;vistos.add(k);return true});
+ const porTitulo=new Map();
+ for(const x of(data.alertas_contexto||[])){const k=[x.title,x.source_label].join("|").toLowerCase();
+  const atual=porTitulo.get(k);
+  const fim=v=>Date.parse(v.valid_until||"")||0,ini=v=>Date.parse(v.issued_at||"")||0;
+  if(!atual||fim(x)>fim(atual)||(fim(x)===fim(atual)&&ini(x)>ini(atual)))porTitulo.set(k,x)}
+ const alertas=[...porTitulo.values()];
  $("alerta").innerHTML=alertas.map(x=>{const fonteA=String(x.source_label||"Defesa Civil").replace(/\s*\(contexto, não pontua\)\s*/g,"").trim();
   const periodo=[x.issued_at?"de "+quando(x.issued_at):"",x.valid_until?"até "+quando(x.valid_until):""].filter(Boolean).join(" ");
   const extra=[x.severity,x.instructions||x.instrucoes,x.body].filter(Boolean).join(" · ");
