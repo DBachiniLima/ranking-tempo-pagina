@@ -290,12 +290,12 @@ function renderMetodo(){
 function fontesFallback(){const out={};for(const[pl,campos]of Object.entries(data.placar_oficial||{}))for(const fs of Object.values(campos))for(const s2 of Object.keys(fs)){out[s2]=out[s2]||{lugares:{}};out[s2].lugares[pl]=out[s2].lugares[pl]||{horas:"—",ultima_coleta:data.gerado_em}}return out}
 function renderFontes(){
  const cob=data.fontes_cobertura&&Object.keys(data.fontes_cobertura).length?data.fontes_cobertura:fontesFallback();
- let h=`<h2>Fontes e cobertura</h2>`;
+ let h=`<h2>Fontes e cobertura</h2><p class="nota">O % é em quantas das horas guardadas a fonte publicou aquele campo. 100% quer dizer que veio em todas as horas, não que acertou.</p>`;
  for(const[s2,v]of Object.entries(cob)){
   h+=`<h3><span class="dot" style="background:${CORES_FONTE[s2]||"#999"}"></span>${esc(NOMES[s2]||s2)}</h3>`;
   for(const[pl,c]of Object.entries(v.lugares||{}))
    h+=`<div class="linha"><span>${pl==="centro"?"Centro":"Conquista"} · ${c.horas} horas guardadas<br>
-    <span class="nota">temperatura ${pct(c.temp)} · chance ${pct(c.chance)} · mm ${pct(c.mm)} · nuvens ${pct(c.nuvens)} · umidade ${pct(c.umidade)}</span></span>
+    <span class="nota">temperatura em ${pct(c.temp)} das horas · chance de chuva em ${pct(c.chance)} · quantidade (mm) em ${pct(c.mm)} · nuvens em ${pct(c.nuvens)} · umidade em ${pct(c.umidade)}</span></span>
     <span class="pts">última ${quando(c.ultima_coleta)}</span></div>`}
  return h}
 function renderPainel(){
