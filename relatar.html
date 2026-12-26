@@ -1,6 +1,6 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Relatar o tempo</title><link rel="stylesheet" href="style.css?v=20261226j"><script src="senha.js"></script></head>
+<title>Relatar o tempo</title><link rel="stylesheet" href="style.css?v=20261226k"><script src="senha.js"></script></head>
 <body><main><section class="card"><h1>Relatar o tempo onde estou</h1>
 <form id="f">
 <label>Lugar <select name="place"><option value="centro">Centro</option><option value="conquista">Conquista</option></select></label>
@@ -36,7 +36,7 @@ const atualiza=()=>{const g=modo()==="guaranteed";$("obs").hidden=g;$("jan").hid
 $("modo").onchange=atualiza;
 document.querySelectorAll('input[name="precisao_horario"]').forEach(r=>r.addEventListener("click",()=>{if(r.dataset.marcada){r.checked=false;delete r.dataset.marcada}else{document.querySelectorAll('input[name="precisao_horario"]').forEach(x=>delete x.dataset.marcada);r.dataset.marcada="1"}}));
 atualiza();
-document.getElementById("f").onsubmit=e=>{e.preventDefault();
+document.getElementById("f").onsubmit=async e=>{e.preventDefault();
  const v=Object.fromEntries(new FormData(e.target));const erro=document.getElementById("erro");
  const iso=x=>x?new Date(x).toISOString():null;delete v.modo;
  const janela=(a,b)=>{v.window_start=iso($(a).value);v.window_end=iso($(b).value);
@@ -52,6 +52,11 @@ document.getElementById("f").onsubmit=e=>{e.preventDefault();
  const texto=JSON.stringify(v,null,1);
  if(e.submitter&&e.submitter.id==="baixar"){const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob([texto],{type:"application/json"}));a.download=nome;a.click();return}
- const url="https://github.com/DBachiniLima/ranking-do-tempo/new/main/relatos?filename="+encodeURIComponent(nome)+"&value="+encodeURIComponent(texto);
- window.open(url,"_blank","noopener");erro.textContent="Abriu o GitHub com o relato preenchido: confira e clique em Commit changes para guardar.";};
+ const btn=e.submitter;btn.disabled=true;erro.textContent="Guardando relato…";
+ try{const r=await fetch("https://script.google.com/macros/s/AKfycbxafM0lpMDYUFulQYg3UkIfVtii56tWOyHPBAFEk1N8kjQhfZQu7FCSi1BoRBGOa8li/exec",{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:texto});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok||d.ok===false)throw new Error(d.error||r.status);
+  erro.textContent="Relato guardado. Ele entra no ranking na próxima atualização.";e.target.reset();const n=new Date();n.setMinutes(n.getMinutes()-n.getTimezoneOffset());$("observed_at").value=n.toISOString().slice(0,16);atualiza();
+ }catch(err){erro.textContent="Não consegui guardar o relato agora. Confira a conexão e tente de novo."}
+ finally{btn.disabled=false}};
 </script></body></html>
