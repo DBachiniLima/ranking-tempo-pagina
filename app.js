@@ -1,4 +1,4 @@
-let data=null,place="centro",tab="agora",fonte="consenso",detalheAberto=false;
+let data=null,place="centro",tab="ranking",fonte="consenso",detalheAberto=false;
 let evo={dia:null,fonte:"icon",variavel:"temperatura",banda:"todas"},focal="weather.com";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -287,8 +287,9 @@ function renderMetodo(){
  <p>A página externa lê o resumo publicado a cada 15 minutos, sem texto de relato.</p>
  <div class="acoes"><button class="sec" id="exp-json">Exportar JSON</button>
  <button class="sec" id="exp-csv">Exportar placar CSV</button></div>`}
+function fontesFallback(){const out={};for(const[pl,campos]of Object.entries(data.placar_oficial||{}))for(const fs of Object.values(campos))for(const s2 of Object.keys(fs)){out[s2]=out[s2]||{lugares:{}};out[s2].lugares[pl]=out[s2].lugares[pl]||{horas:"—",ultima_coleta:data.gerado_em}}return out}
 function renderFontes(){
- const cob=data.fontes_cobertura||{};
+ const cob=data.fontes_cobertura&&Object.keys(data.fontes_cobertura).length?data.fontes_cobertura:fontesFallback();
  let h=`<h2>Fontes e cobertura</h2>`;
  for(const[s2,v]of Object.entries(cob)){
   h+=`<h3><span class="dot" style="background:${CORES_FONTE[s2]||"#999"}"></span>${esc(NOMES[s2]||s2)}</h3>`;
@@ -299,7 +300,6 @@ function renderFontes(){
  return h}
 function renderPainel(){
  const p=$("painel");
- if(tab==="agora"){p.hidden=true;p.innerHTML="";return}
  p.hidden=false;
  p.innerHTML=tab==="ranking"?renderRanking():tab==="evolucao"?renderEvolucao():
   tab==="metodo"?renderMetodo():tab==="fontes"?renderFontes():renderRelatos();
