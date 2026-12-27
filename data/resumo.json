@@ -1,12 +1,12 @@
 {
- "gerado_em": "2026-12-27T02:02:13.495288-03:00",
+ "gerado_em": "2026-12-27T03:59:56.202388-03:00",
  "versao_consenso": "v1 provisória (25/12/2026)",
  "lugares": {
   "centro": {
    "agora": {
-    "target_at": "2026-12-27T02:00:00-03:00",
-    "temperatura_c": 21.5,
-    "temperatura_fontes": 5,
+    "target_at": "2026-12-27T03:00:00-03:00",
+    "temperatura_c": 20.95,
+    "temperatura_fontes": 6,
     "chuva_suporte": 0.0,
     "chuva_afirmada": false,
     "chuva_divergencia": false,
@@ -18,38 +18,16 @@
      "gem",
      "gfs",
      "icon",
+     "openweather",
      "yr.no"
     ],
-    "nuvens_pct": 5.166666666666667,
+    "nuvens_pct": 7.285714285714286,
     "chuva_mm": 0.0,
-    "dispersao_c": 3.3000000000000007,
-    "confianca": "média",
+    "dispersao_c": 4.449999999999999,
+    "confianca": "alta",
     "versao": "consenso ponderado v1 provisória (25/12/2026)"
    },
    "horas": [
-    {
-     "target_at": "2026-12-27T02:00:00-03:00",
-     "temperatura_c": 21.5,
-     "temperatura_fontes": 5,
-     "chuva_suporte": 0.0,
-     "chuva_afirmada": false,
-     "chuva_divergencia": false,
-     "chuva_rotulo": "sem chuva",
-     "ceu_categoria": 0,
-     "ceu_valor": 0.0,
-     "fontes": [
-      "ecmwf",
-      "gem",
-      "gfs",
-      "icon",
-      "yr.no"
-     ],
-     "nuvens_pct": 5.166666666666667,
-     "chuva_mm": 0.0,
-     "dispersao_c": 3.3000000000000007,
-     "confianca": "média",
-     "versao": "consenso ponderado v1 provisória (25/12/2026)"
-    },
     {
      "target_at": "2026-12-27T03:00:00-03:00",
      "temperatura_c": 20.95,
@@ -861,31 +839,43 @@
      "dispersao_c": 4.099999999999998,
      "confianca": "média",
      "versao": "consenso ponderado v1 provisória (25/12/2026)"
+    },
+    {
+     "target_at": "2026-12-28T14:00:00-03:00",
+     "temperatura_c": 29.05,
+     "temperatura_fontes": 4,
+     "chuva_suporte": 0.5925098039215686,
+     "chuva_afirmada": true,
+     "chuva_divergencia": true,
+     "chuva_rotulo": "chuva afirmada",
+     "ceu_categoria": 2,
+     "ceu_valor": 1.5936883629191323,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon"
+     ],
+     "nuvens_pct": 64.0,
+     "chuva_mm": 0.3,
+     "dispersao_c": 4.5,
+     "confianca": "média",
+     "versao": "consenso ponderado v1 provisória (25/12/2026)"
     }
    ],
    "fontes": {
     "best_match": {
      "agora": {
-      "target_at": "2026-12-27T02:00:00-03:00",
-      "temperature_c": 22.3,
+      "target_at": "2026-12-27T03:00:00-03:00",
+      "temperature_c": 21.9,
       "rain_chance_pct": 0.0,
       "rain_mm": 0.0,
-      "cloud_cover_pct": 9.0,
-      "humidity_pct": 59.0,
+      "cloud_cover_pct": 13.0,
+      "humidity_pct": 61.0,
       "condition": "wmo:0",
       "collected_at": "2026-12-26T23:15:16.744279-03:00"
      },
      "horas": [
-      {
-       "target_at": "2026-12-27T02:00:00-03:00",
-       "temperature_c": 22.3,
-       "rain_chance_pct": 0.0,
-       "rain_mm": 0.0,
-       "cloud_cover_pct": 9.0,
-       "humidity_pct": 59.0,
-       "condition": "wmo:0",
-       "collected_at": "2026-12-26T23:15:16.744279-03:00"
-      },
       {
        "target_at": "2026-12-27T03:00:00-03:00",
        "temperature_c": 21.9,
@@ -1235,9 +1225,19 @@
        "humidity_pct": 52.0,
        "condition": "wmo:51",
        "collected_at": "2026-12-26T23:15:16.744279-03:00"
+      },
+      {
+       "target_at": "2026-12-28T14:00:00-03:00",
+       "temperature_c": 30.3,
+       "rain_chance_pct": 69.0,
+       "rain_mm": 0.2,
+       "cloud_cover_pct": 48.0,
+       "humidity_pct": 52.0,
+       "condition": "wmo:51",
+       "collected_at": "2026-12-26T23:15:16.744279-03:00"
       }
      ],
-     "min_hoje": 22.3,
+     "min_hoje": 21.9,
      "max_hoje": 23.0,
      "min_prevista": 21.5,
      "max_prevista": 31.9,
@@ -1245,26 +1245,16 @@
     },
     "gfs": {
      "agora": {
-      "target_at": "2026-12-27T02:00:00-03:00",
-      "temperature_c": 20.7,
+      "target_at": "2026-12-27T03:00:00-03:00",
+      "temperature_c": 20.5,
       "rain_chance_pct": 0.0,
       "rain_mm": 0.0,
-      "cloud_cover_pct": 5.0,
+      "cloud_cover_pct": 10.0,
       "humidity_pct": 79.0,
       "condition": "wmo:0",
       "collected_at": "2026-12-26T23:15:16.744279-03:00"
      },
      "horas": [
-      {
-       "target_at": "2026-12-27T02:00:00-03:00",
-       "temperature_c": 20.7,
-       "rain_chance_pct": 0.0,
-       "rain_mm": 0.0,
-       "cloud_cover_pct": 5.0,
-       "humidity_pct": 79.0,
-       "condition": "wmo:0",
-       "collected_at": "2026-12-26T23:15:16.744279-03:00"
-      },
       {
        "target_at": "2026-12-27T03:00:00-03:00",
        "temperature_c": 20.5,
@@ -1614,9 +1604,19 @@
        "humidity_pct": 62.0,
        "condition": "wmo:53",
        "collected_at": "2026-12-26T23:15:16.744279-03:00"
+      },
+      {
+       "target_at": "2026-12-28T14:00:00-03:00",
+       "temperature_c": 26.9,
+       "rain_chance_pct": 98.0,
+       "rain_mm": 0.6,
+       "cloud_cover_pct": 100.0,
+       "humidity_pct": 76.0,
+       "condition": "wmo:95",
+       "collected_at": "2026-12-26T23:15:16.744279-03:00"
       }
      ],
-     "min_hoje": 20.7,
+     "min_hoje": 20.5,
      "max_hoje": 21.5,
      "min_prevista": 20.3,
      "max_prevista": 31.8,
@@ -1624,26 +1624,16 @@
     },
     "ecmwf": {
      "agora": {
-      "target_at": "2026-12-27T02:00:00-03:00",
-      "temperature_c": 22.2,
+      "target_at": "2026-12-27T03:00:00-03:00",
+      "temperature_c": 21.9,
       "rain_chance_pct": 0.0,
       "rain_mm": 0.0,
-      "cloud_cover_pct": 12.0,
-      "humidity_pct": 56.0,
+      "cloud_cover_pct": 13.0,
+      "humidity_pct": 60.0,
       "condition": "wmo:0",
       "collected_at": "2026-12-26T23:15:16.744279-03:00"
      },
      "horas": [
-      {
-       "target_at": "2026-12-27T02:00:00-03:00",
-       "temperature_c": 22.2,
-       "rain_chance_pct": 0.0,
-       "rain_mm": 0.0,
-       "cloud_cover_pct": 12.0,
-       "humidity_pct": 56.0,
-       "condition": "wmo:0",
-       "collected_at": "2026-12-26T23:15:16.744279-03:00"
-      },
       {
        "target_at": "2026-12-27T03:00:00-03:00",
        "temperature_c": 21.9,
@@ -1993,9 +1983,19 @@
        "humidity_pct": 51.0,
        "condition": "wmo:51",
        "collected_at": "2026-12-26T23:15:16.744279-03:00"
+      },
+      {
+       "target_at": "2026-12-28T14:00:00-03:00",
+       "temperature_c": 30.1,
+       "rain_chance_pct": 69.0,
+       "rain_mm": 0.3,
+       "cloud_cover_pct": 46.0,
+       "humidity_pct": 51.0,
+       "condition": "wmo:51",
+       "collected_at": "2026-12-26T23:15:16.744279-03:00"
       }
      ],
-     "min_hoje": 22.2,
+     "min_hoje": 21.9,
      "max_hoje": 23.0,
      "min_prevista": 21.8,
      "max_prevista": 31.2,
@@ -2003,26 +2003,16 @@
     },
     "icon": {
      "agora": {
-      "target_at": "2026-12-27T02:00:00-03:00",
-      "temperature_c": 24.0,
+      "target_at": "2026-12-27T03:00:00-03:00",
+      "temperature_c": 23.8,
       "rain_chance_pct": 0.0,
       "rain_mm": 0.0,
-      "cloud_cover_pct": 5.0,
-      "humidity_pct": 62.0,
+      "cloud_cover_pct": 0.0,
+      "humidity_pct": 61.0,
       "condition": "wmo:0",
       "collected_at": "2026-12-26T23:15:16.744279-03:00"
      },
      "horas": [
-      {
-       "target_at": "2026-12-27T02:00:00-03:00",
-       "temperature_c": 24.0,
-       "rain_chance_pct": 0.0,
-       "rain_mm": 0.0,
-       "cloud_cover_pct": 5.0,
-       "humidity_pct": 62.0,
-       "condition": "wmo:0",
-       "collected_at": "2026-12-26T23:15:16.744279-03:00"
-      },
       {
        "target_at": "2026-12-27T03:00:00-03:00",
        "temperature_c": 23.8,
@@ -2372,9 +2362,19 @@
        "humidity_pct": 48.0,
        "condition": "wmo:2",
        "collected_at": "2026-12-26T23:15:16.744279-03:00"
+      },
+      {
+       "target_at": "2026-12-28T14:00:00-03:00",
+       "temperature_c": 31.4,
+       "rain_chance_pct": 17.0,
+       "rain_mm": 0.0,
+       "cloud_cover_pct": 78.0,
+       "humidity_pct": 48.0,
+       "condition": "wmo:2",
+       "collected_at": "2026-12-26T23:15:16.744279-03:00"
       }
      ],
-     "min_hoje": 24.0,
+     "min_hoje": 23.8,
      "max_hoje": 24.1,
      "min_prevista": 23.0,
      "max_prevista": 32.3,
@@ -2382,7 +2382,7 @@
     },
     "gem": {
      "agora": {
-      "target_at": "2026-12-27T02:00:00-03:00",
+      "target_at": "2026-12-27T03:00:00-03:00",
       "temperature_c": 20.7,
       "rain_chance_pct": 0.0,
       "rain_mm": 0.0,
@@ -2392,16 +2392,6 @@
       "collected_at": "2026-12-26T23:15:16.744279-03:00"
      },
      "horas": [
-      {
-       "target_at": "2026-12-27T02:00:00-03:00",
-       "temperature_c": 20.7,
-       "rain_chance_pct": 0.0,
-       "rain_mm": 0.0,
-       "cloud_cover_pct": 0.0,
-       "humidity_pct": 44.0,
-       "condition": "wmo:0",
-       "collected_at": "2026-12-26T23:15:16.744279-03:00"
-      },
       {
        "target_at": "2026-12-27T03:00:00-03:00",
        "temperature_c": 20.7,
@@ -2751,6 +2741,16 @@
        "humidity_pct": 77.0,
        "condition": "wmo:80",
        "collected_at": "2026-12-26T23:15:16.744279-03:00"
+      },
+      {
+       "target_at": "2026-12-28T14:00:00-03:00",
+       "temperature_c": 28.0,
+       "rain_chance_pct": 68.0,
+       "rain_mm": 0.6,
+       "cloud_cover_pct": 48.0,
+       "humidity_pct": 69.0,
+       "condition": "wmo:53",
+       "collected_at": "2026-12-26T23:15:16.744279-03:00"
       }
      ],
      "min_hoje": 20.7,
@@ -2892,7 +2892,7 @@
        "collected_at": "2026-12-25T17:59:18-03:00"
       }
      ],
-     "min_hoje": 19.87,
+     "min_hoje": 19.35,
      "max_hoje": 19.87,
      "min_prevista": 19.35,
      "max_prevista": 30.35,
@@ -2900,26 +2900,16 @@
     },
     "yr.no": {
      "agora": {
-      "target_at": "2026-12-27T02:00:00-03:00",
-      "temperature_c": 21.5,
+      "target_at": "2026-12-27T03:00:00-03:00",
+      "temperature_c": 21.2,
       "rain_chance_pct": null,
       "rain_mm": 0.0,
       "cloud_cover_pct": 0.0,
-      "humidity_pct": 61.9,
+      "humidity_pct": 68.2,
       "condition": "céu aberto",
       "collected_at": "2026-12-25T17:57:16.620000-03:00"
      },
      "horas": [
-      {
-       "target_at": "2026-12-27T02:00:00-03:00",
-       "temperature_c": 21.5,
-       "rain_chance_pct": null,
-       "rain_mm": 0.0,
-       "cloud_cover_pct": 0.0,
-       "humidity_pct": 61.9,
-       "condition": "céu aberto",
-       "collected_at": "2026-12-25T17:57:16.620000-03:00"
-      },
       {
        "target_at": "2026-12-27T03:00:00-03:00",
        "temperature_c": 21.2,
@@ -3221,26 +3211,26 @@
        "collected_at": "2026-12-25T17:57:16.620000-03:00"
       }
      ],
-     "min_hoje": 21.5,
+     "min_hoje": 21.2,
      "max_hoje": 22.1,
      "min_prevista": 21.0,
      "max_prevista": 31.1,
      "coletado_em": "2026-12-25T17:57:16.620000-03:00"
     }
    },
-   "min_hoje": 21.5,
+   "min_hoje": 20.95,
    "max_hoje": 21.8,
    "min_prevista": 20.95,
    "max_prevista": 31.6,
-   "nuvens_pct": 5.166666666666667,
+   "nuvens_pct": 7.285714285714286,
    "coletado_em": "2026-12-26T23:15:16.744279-03:00",
    "previsao_do_dia": "Fontes divergem na chuva (tarde). quente: bermuda e roupa fresca; guarda-chuva por precaução."
   },
   "conquista": {
    "agora": {
-    "target_at": "2026-12-27T02:00:00-03:00",
-    "temperatura_c": 21.2,
-    "temperatura_fontes": 5,
+    "target_at": "2026-12-27T03:00:00-03:00",
+    "temperatura_c": 20.15,
+    "temperatura_fontes": 6,
     "chuva_suporte": 0.0,
     "chuva_afirmada": false,
     "chuva_divergencia": false,
@@ -3252,38 +3242,16 @@
      "gem",
      "gfs",
      "icon",
+     "openweather",
      "yr.no"
     ],
-    "nuvens_pct": 4.3,
+    "nuvens_pct": 7.0,
     "chuva_mm": 0.0,
-    "dispersao_c": 3.3999999999999986,
-    "confianca": "média",
+    "dispersao_c": 4.080000000000002,
+    "confianca": "alta",
     "versao": "consenso ponderado v1 provisória (25/12/2026)"
    },
    "horas": [
-    {
-     "target_at": "2026-12-27T02:00:00-03:00",
-     "temperatura_c": 21.2,
-     "temperatura_fontes": 5,
-     "chuva_suporte": 0.0,
-     "chuva_afirmada": false,
-     "chuva_divergencia": false,
-     "chuva_rotulo": "sem chuva",
-     "ceu_categoria": 0,
-     "ceu_valor": 0.0,
-     "fontes": [
-      "ecmwf",
-      "gem",
-      "gfs",
-      "icon",
-      "yr.no"
-     ],
-     "nuvens_pct": 4.3,
-     "chuva_mm": 0.0,
-     "dispersao_c": 3.3999999999999986,
-     "confianca": "média",
-     "versao": "consenso ponderado v1 provisória (25/12/2026)"
-    },
     {
      "target_at": "2026-12-27T03:00:00-03:00",
      "temperatura_c": 20.15,
@@ -4095,31 +4063,43 @@
      "dispersao_c": 4.300000000000001,
      "confianca": "média",
      "versao": "consenso ponderado v1 provisória (25/12/2026)"
+    },
+    {
+     "target_at": "2026-12-28T14:00:00-03:00",
+     "temperatura_c": 27.85,
+     "temperatura_fontes": 4,
+     "chuva_suporte": 0.37911764705882356,
+     "chuva_afirmada": false,
+     "chuva_divergencia": true,
+     "chuva_rotulo": "chuva não afirmada (fontes divergem)",
+     "ceu_categoria": 2,
+     "ceu_valor": 1.539496135702098,
+     "fontes": [
+      "ecmwf",
+      "gem",
+      "gfs",
+      "icon"
+     ],
+     "nuvens_pct": 65.4,
+     "chuva_mm": 0.2,
+     "dispersao_c": 4.100000000000001,
+     "confianca": "média",
+     "versao": "consenso ponderado v1 provisória (25/12/2026)"
     }
    ],
    "fontes": {
     "best_match": {
      "agora": {
-      "target_at": "2026-12-27T02:00:00-03:00",
-      "temperature_c": 21.6,
+      "target_at": "2026-12-27T03:00:00-03:00",
+      "temperature_c": 21.1,
       "rain_chance_pct": 0.0,
       "rain_mm": 0.0,
-      "cloud_cover_pct": 4.0,
-      "humidity_pct": 61.0,
+      "cloud_cover_pct": 9.0,
+      "humidity_pct": 63.0,
       "condition": "wmo:0",
       "collected_at": "2026-12-26T23:15:16.744279-03:00"
      },
      "horas": [
-      {
-       "target_at": "2026-12-27T02:00:00-03:00",
-       "temperature_c": 21.6,
-       "rain_chance_pct": 0.0,
-       "rain_mm": 0.0,
-       "cloud_cover_pct": 4.0,
-       "humidity_pct": 61.0,
-       "condition": "wmo:0",
-       "collected_at": "2026-12-26T23:15:16.744279-03:00"
-      },
       {
        "target_at": "2026-12-27T03:00:00-03:00",
        "temperature_c": 21.1,
@@ -4469,9 +4449,19 @@
        "humidity_pct": 52.0,
        "condition": "wmo:53",
        "collected_at": "2026-12-26T23:15:16.744279-03:00"
+      },
+      {
+       "target_at": "2026-12-28T14:00:00-03:00",
+       "temperature_c": 28.9,
+       "rain_chance_pct": 78.0,
+       "rain_mm": 0.3,
+       "cloud_cover_pct": 40.0,
+       "humidity_pct": 54.0,
+       "condition": "wmo:51",
+       "collected_at": "2026-12-26T23:15:16.744279-03:00"
       }
      ],
-     "min_hoje": 21.6,
+     "min_hoje": 21.1,
      "max_hoje": 23.1,
      "min_prevista": 20.9,
      "max_prevista": 29.8,
@@ -4479,26 +4469,16 @@
     },
     "gfs": {
      "agora": {
-      "target_at": "2026-12-27T02:00:00-03:00",
-      "temperature_c": 19.6,
+      "target_at": "2026-12-27T03:00:00-03:00",
+      "temperature_c": 19.3,
       "rain_chance_pct": 0.0,
       "rain_mm": 0.0,
-      "cloud_cover_pct": 5.0,
+      "cloud_cover_pct": 6.0,
       "humidity_pct": 77.0,
       "condition": "wmo:0",
       "collected_at": "2026-12-26T23:15:16.744279-03:00"
      },
      "horas": [
-      {
-       "target_at": "2026-12-27T02:00:00-03:00",
-       "temperature_c": 19.6,
-       "rain_chance_pct": 0.0,
-       "rain_mm": 0.0,
-       "cloud_cover_pct": 5.0,
-       "humidity_pct": 77.0,
-       "condition": "wmo:0",
-       "collected_at": "2026-12-26T23:15:16.744279-03:00"
-      },
       {
        "target_at": "2026-12-27T03:00:00-03:00",
        "temperature_c": 19.3,
@@ -4848,9 +4828,19 @@
        "humidity_pct": 75.0,
        "condition": "wmo:95",
        "collected_at": "2026-12-26T23:15:16.744279-03:00"
+      },
+      {
+       "target_at": "2026-12-28T14:00:00-03:00",
+       "temperature_c": 26.4,
+       "rain_chance_pct": 98.0,
+       "rain_mm": 0.2,
+       "cloud_cover_pct": 100.0,
+       "humidity_pct": 67.0,
+       "condition": "wmo:95",
+       "collected_at": "2026-12-26T23:15:16.744279-03:00"
       }
      ],
-     "min_hoje": 19.6,
+     "min_hoje": 19.3,
      "max_hoje": 20.3,
      "min_prevista": 18.9,
      "max_prevista": 27.5,
@@ -4858,26 +4848,16 @@
     },
     "ecmwf": {
      "agora": {
-      "target_at": "2026-12-27T02:00:00-03:00",
-      "temperature_c": 21.6,
+      "target_at": "2026-12-27T03:00:00-03:00",
+      "temperature_c": 21.2,
       "rain_chance_pct": 0.0,
       "rain_mm": 0.0,
-      "cloud_cover_pct": 2.0,
-      "humidity_pct": 60.0,
+      "cloud_cover_pct": 0.0,
+      "humidity_pct": 63.0,
       "condition": "wmo:0",
       "collected_at": "2026-12-26T23:15:16.744279-03:00"
      },
      "horas": [
-      {
-       "target_at": "2026-12-27T02:00:00-03:00",
-       "temperature_c": 21.6,
-       "rain_chance_pct": 0.0,
-       "rain_mm": 0.0,
-       "cloud_cover_pct": 2.0,
-       "humidity_pct": 60.0,
-       "condition": "wmo:0",
-       "collected_at": "2026-12-26T23:15:16.744279-03:00"
-      },
       {
        "target_at": "2026-12-27T03:00:00-03:00",
        "temperature_c": 21.2,
@@ -5227,9 +5207,19 @@
        "humidity_pct": 52.0,
        "condition": "wmo:51",
        "collected_at": "2026-12-26T23:15:16.744279-03:00"
+      },
+      {
+       "target_at": "2026-12-28T14:00:00-03:00",
+       "temperature_c": 28.8,
+       "rain_chance_pct": 78.0,
+       "rain_mm": 0.2,
+       "cloud_cover_pct": 55.0,
+       "humidity_pct": 54.0,
+       "condition": "wmo:51",
+       "collected_at": "2026-12-26T23:15:16.744279-03:00"
       }
      ],
-     "min_hoje": 21.6,
+     "min_hoje": 21.2,
      "max_hoje": 22.9,
      "min_prevista": 21.2,
      "max_prevista": 30.1,
@@ -5237,26 +5227,16 @@
     },
     "icon": {
      "agora": {
-      "target_at": "2026-12-27T02:00:00-03:00",
-      "temperature_c": 23.0,
+      "target_at": "2026-12-27T03:00:00-03:00",
+      "temperature_c": 22.8,
       "rain_chance_pct": 0.0,
       "rain_mm": 0.0,
-      "cloud_cover_pct": 14.0,
+      "cloud_cover_pct": 5.0,
       "humidity_pct": 62.0,
-      "condition": "wmo:1",
+      "condition": "wmo:0",
       "collected_at": "2026-12-26T23:15:16.744279-03:00"
      },
      "horas": [
-      {
-       "target_at": "2026-12-27T02:00:00-03:00",
-       "temperature_c": 23.0,
-       "rain_chance_pct": 0.0,
-       "rain_mm": 0.0,
-       "cloud_cover_pct": 14.0,
-       "humidity_pct": 62.0,
-       "condition": "wmo:1",
-       "collected_at": "2026-12-26T23:15:16.744279-03:00"
-      },
       {
        "target_at": "2026-12-27T03:00:00-03:00",
        "temperature_c": 22.8,
@@ -5606,9 +5586,19 @@
        "humidity_pct": 49.0,
        "condition": "wmo:3",
        "collected_at": "2026-12-26T23:15:16.744279-03:00"
+      },
+      {
+       "target_at": "2026-12-28T14:00:00-03:00",
+       "temperature_c": 30.5,
+       "rain_chance_pct": 3.0,
+       "rain_mm": 0.0,
+       "cloud_cover_pct": 84.0,
+       "humidity_pct": 48.0,
+       "condition": "wmo:3",
+       "collected_at": "2026-12-26T23:15:16.744279-03:00"
       }
      ],
-     "min_hoje": 23.0,
+     "min_hoje": 22.8,
      "max_hoje": 23.5,
      "min_prevista": 22.5,
      "max_prevista": 30.8,
@@ -5616,7 +5606,7 @@
     },
     "gem": {
      "agora": {
-      "target_at": "2026-12-27T02:00:00-03:00",
+      "target_at": "2026-12-27T03:00:00-03:00",
       "temperature_c": 19.6,
       "rain_chance_pct": 0.0,
       "rain_mm": 0.0,
@@ -5626,16 +5616,6 @@
       "collected_at": "2026-12-26T23:15:16.744279-03:00"
      },
      "horas": [
-      {
-       "target_at": "2026-12-27T02:00:00-03:00",
-       "temperature_c": 19.6,
-       "rain_chance_pct": 0.0,
-       "rain_mm": 0.0,
-       "cloud_cover_pct": 0.0,
-       "humidity_pct": 44.0,
-       "condition": "wmo:0",
-       "collected_at": "2026-12-26T23:15:16.744279-03:00"
-      },
       {
        "target_at": "2026-12-27T03:00:00-03:00",
        "temperature_c": 19.6,
@@ -5985,6 +5965,16 @@
        "humidity_pct": 77.0,
        "condition": "wmo:80",
        "collected_at": "2026-12-26T23:15:16.744279-03:00"
+      },
+      {
+       "target_at": "2026-12-28T14:00:00-03:00",
+       "temperature_c": 26.9,
+       "rain_chance_pct": 13.0,
+       "rain_mm": 0.6,
+       "cloud_cover_pct": 48.0,
+       "humidity_pct": 69.0,
+       "condition": "wmo:53",
+       "collected_at": "2026-12-26T23:15:16.744279-03:00"
       }
      ],
      "min_hoje": 19.6,
@@ -6126,7 +6116,7 @@
        "collected_at": "2026-12-25T17:59:22-03:00"
       }
      ],
-     "min_hoje": 19.31,
+     "min_hoje": 18.72,
      "max_hoje": 19.31,
      "min_prevista": 18.72,
      "max_prevista": 28.57,
@@ -6134,26 +6124,16 @@
     },
     "yr.no": {
      "agora": {
-      "target_at": "2026-12-27T02:00:00-03:00",
-      "temperature_c": 21.2,
+      "target_at": "2026-12-27T03:00:00-03:00",
+      "temperature_c": 20.7,
       "rain_chance_pct": null,
       "rain_mm": 0.0,
-      "cloud_cover_pct": 0.8,
-      "humidity_pct": 61.2,
+      "cloud_cover_pct": 0.0,
+      "humidity_pct": 65.8,
       "condition": "céu aberto",
       "collected_at": "2026-12-25T17:57:16.620000-03:00"
      },
      "horas": [
-      {
-       "target_at": "2026-12-27T02:00:00-03:00",
-       "temperature_c": 21.2,
-       "rain_chance_pct": null,
-       "rain_mm": 0.0,
-       "cloud_cover_pct": 0.8,
-       "humidity_pct": 61.2,
-       "condition": "céu aberto",
-       "collected_at": "2026-12-25T17:57:16.620000-03:00"
-      },
       {
        "target_at": "2026-12-27T03:00:00-03:00",
        "temperature_c": 20.7,
@@ -6455,18 +6435,18 @@
        "collected_at": "2026-12-25T17:57:16.620000-03:00"
       }
      ],
-     "min_hoje": 21.2,
+     "min_hoje": 20.7,
      "max_hoje": 22.1,
      "min_prevista": 20.4,
      "max_prevista": 29.1,
      "coletado_em": "2026-12-25T17:57:16.620000-03:00"
     }
    },
-   "min_hoje": 21.2,
+   "min_hoje": 20.15,
    "max_hoje": 21.7,
    "min_prevista": 20.15,
    "max_prevista": 30.1,
-   "nuvens_pct": 4.3,
+   "nuvens_pct": 7.0,
    "coletado_em": "2026-12-26T23:15:16.744279-03:00",
    "previsao_do_dia": "Dia seco. quente: bermuda e roupa fresca; sem guarda-chuva."
   }
@@ -6650,19 +6630,11 @@
     }
    },
    "geral": {
-    "weatherapi": {
-     "points": 594.043333333334,
-     "total": 892.0,
-     "n": 446,
-     "nota": 0.6659678624813161,
-     "comparavel": true,
-     "amostra_pequena": false
-    },
-    "yr.no": {
-     "points": 699.318237134228,
-     "total": 950.0,
-     "n": 475,
-     "nota": 0.7361244601412926,
+    "openweather": {
+     "points": 549.0533333333335,
+     "total": 916.0,
+     "n": 458,
+     "nota": 0.5994032023289667,
      "comparavel": true,
      "amostra_pequena": false
     },
@@ -6671,6 +6643,14 @@
      "total": 1244.0,
      "n": 622,
      "nota": 0.634879421221864,
+     "comparavel": true,
+     "amostra_pequena": false
+    },
+    "yr.no": {
+     "points": 699.318237134228,
+     "total": 950.0,
+     "n": 475,
+     "nota": 0.7361244601412926,
      "comparavel": true,
      "amostra_pequena": false
     },
@@ -6698,19 +6678,19 @@
      "comparavel": true,
      "amostra_pequena": false
     },
-    "openweather": {
-     "points": 549.0533333333335,
-     "total": 916.0,
-     "n": 458,
-     "nota": 0.5994032023289667,
-     "comparavel": true,
-     "amostra_pequena": false
-    },
     "weather.com": {
      "points": 382.60333333333335,
      "total": 560.0,
      "n": 280,
      "nota": 0.6832202380952381,
+     "comparavel": true,
+     "amostra_pequena": false
+    },
+    "weatherapi": {
+     "points": 594.043333333334,
+     "total": 892.0,
+     "n": 446,
+     "nota": 0.6659678624813161,
      "comparavel": true,
      "amostra_pequena": false
     },
@@ -6856,19 +6836,11 @@
     }
    },
    "geral": {
-    "weatherapi": {
-     "points": 121.78666666666665,
-     "total": 180.0,
-     "n": 90,
-     "nota": 0.6765925925925925,
-     "comparavel": true,
-     "amostra_pequena": false
-    },
-    "yr.no": {
-     "points": 168.8020097263685,
-     "total": 222.0,
-     "n": 111,
-     "nota": 0.7603694131818401,
+    "openweather": {
+     "points": 90.04,
+     "total": 152.0,
+     "n": 76,
+     "nota": 0.5923684210526317,
      "comparavel": true,
      "amostra_pequena": false
     },
@@ -6880,6 +6852,14 @@
      "comparavel": true,
      "amostra_pequena": false
     },
+    "yr.no": {
+     "points": 168.8020097263685,
+     "total": 222.0,
+     "n": 111,
+     "nota": 0.7603694131818401,
+     "comparavel": true,
+     "amostra_pequena": false
+    },
     "best_match": {
      "points": 176.9033333333333,
      "total": 246.0,
@@ -6887,6 +6867,14 @@
      "nota": 0.7191192411924118,
      "comparavel": true,
      "amostra_pequena": false
+    },
+    "weather.com": {
+     "points": 33.77666666666667,
+     "total": 52.0,
+     "n": 26,
+     "nota": 0.6495512820512821,
+     "comparavel": false,
+     "amostra_pequena": true
     },
     "gfs": {
      "points": 139.50666666666666,
@@ -6904,21 +6892,13 @@
      "comparavel": true,
      "amostra_pequena": false
     },
-    "openweather": {
-     "points": 90.04,
-     "total": 152.0,
-     "n": 76,
-     "nota": 0.5923684210526317,
+    "weatherapi": {
+     "points": 121.78666666666665,
+     "total": 180.0,
+     "n": 90,
+     "nota": 0.6765925925925925,
      "comparavel": true,
      "amostra_pequena": false
-    },
-    "weather.com": {
-     "points": 33.77666666666667,
-     "total": 52.0,
-     "n": 26,
-     "nota": 0.6495512820512821,
-     "comparavel": false,
-     "amostra_pequena": true
     },
     "ecmwf": {
      "points": 175.57,
@@ -7129,19 +7109,11 @@
     }
    },
    "geral": {
-    "weatherapi": {
-     "points": 3653.5400000000045,
-     "total": 4536.0,
-     "n": 2268,
-     "nota": 0.8054541446208123,
-     "comparavel": true,
-     "amostra_pequena": false
-    },
-    "yr.no": {
-     "points": 5248.221531228761,
-     "total": 6112.0,
-     "n": 3056,
-     "nota": 0.8586749887481612,
+    "openweather": {
+     "points": 1911.6733333333334,
+     "total": 2424.0,
+     "n": 1212,
+     "nota": 0.7886441144114412,
      "comparavel": true,
      "amostra_pequena": false
     },
@@ -7150,6 +7122,14 @@
      "total": 10156.0,
      "n": 5078,
      "nota": 0.7710837600105014,
+     "comparavel": true,
+     "amostra_pequena": false
+    },
+    "yr.no": {
+     "points": 5248.221531228761,
+     "total": 6112.0,
+     "n": 3056,
+     "nota": 0.8586749887481612,
      "comparavel": true,
      "amostra_pequena": false
     },
@@ -7177,19 +7157,19 @@
      "comparavel": true,
      "amostra_pequena": false
     },
-    "openweather": {
-     "points": 1911.6733333333334,
-     "total": 2424.0,
-     "n": 1212,
-     "nota": 0.7886441144114412,
-     "comparavel": true,
-     "amostra_pequena": false
-    },
     "weather.com": {
      "points": 2019.7800000000034,
      "total": 2450.0,
      "n": 1225,
      "nota": 0.8244000000000014,
+     "comparavel": true,
+     "amostra_pequena": false
+    },
+    "weatherapi": {
+     "points": 3653.5400000000045,
+     "total": 4536.0,
+     "n": 2268,
+     "nota": 0.8054541446208123,
      "comparavel": true,
      "amostra_pequena": false
     },
@@ -7400,19 +7380,11 @@
     }
    },
    "geral": {
-    "weatherapi": {
-     "points": 3542.2600000000057,
-     "total": 4424.0,
-     "n": 2212,
-     "nota": 0.8006916817359868,
-     "comparavel": true,
-     "amostra_pequena": false
-    },
-    "yr.no": {
-     "points": 5259.683625209221,
-     "total": 6104.0,
-     "n": 3052,
-     "nota": 0.8616781823737255,
+    "openweather": {
+     "points": 1870.4233333333336,
+     "total": 2420.0,
+     "n": 1210,
+     "nota": 0.7729022038567495,
      "comparavel": true,
      "amostra_pequena": false
     },
@@ -7421,6 +7393,14 @@
      "total": 10168.0,
      "n": 5084,
      "nota": 0.773587398373983,
+     "comparavel": true,
+     "amostra_pequena": false
+    },
+    "yr.no": {
+     "points": 5259.683625209221,
+     "total": 6104.0,
+     "n": 3052,
+     "nota": 0.8616781823737255,
      "comparavel": true,
      "amostra_pequena": false
     },
@@ -7448,19 +7428,19 @@
      "comparavel": true,
      "amostra_pequena": false
     },
-    "openweather": {
-     "points": 1870.4233333333336,
-     "total": 2420.0,
-     "n": 1210,
-     "nota": 0.7729022038567495,
-     "comparavel": true,
-     "amostra_pequena": false
-    },
     "weather.com": {
      "points": 1352.313333333335,
      "total": 1656.0,
      "n": 828,
      "nota": 0.8166143317230284,
+     "comparavel": true,
+     "amostra_pequena": false
+    },
+    "weatherapi": {
+     "points": 3542.2600000000057,
+     "total": 4424.0,
+     "n": 2212,
+     "nota": 0.8006916817359868,
      "comparavel": true,
      "amostra_pequena": false
     },
@@ -8220,50 +8200,6 @@
  "estratos_hora_do_dia": {
   "centro": {
    "chuva": {
-    "weather.com": {
-     "estratos": {
-      "madrugada": {
-       "n": 4,
-       "nota": 0.9083333333333333
-      },
-      "manha": {
-       "n": 15,
-       "nota": 0.7175555555555556
-      },
-      "tarde": {
-       "n": 79,
-       "nota": 0.6346413502109705
-      },
-      "noite": {
-       "n": 65,
-       "nota": 0.881051282051282
-      }
-     },
-     "nota_estratos": 0.7853953802877853,
-     "cobertura_parcial": false
-    },
-    "best_match": {
-     "estratos": {
-      "madrugada": {
-       "n": 4,
-       "nota": 0.9008333333333334
-      },
-      "manha": {
-       "n": 42,
-       "nota": 0.7599603174603174
-      },
-      "tarde": {
-       "n": 162,
-       "nota": 0.6182407407407408
-      },
-      "noite": {
-       "n": 142,
-       "nota": 0.8020539906103287
-      }
-     },
-     "nota_estratos": 0.77027209553618,
-     "cobertura_parcial": false
-    },
     "openweather": {
      "estratos": {
       "madrugada": {
@@ -8284,28 +8220,6 @@
       }
      },
      "nota_estratos": 0.684629792262989,
-     "cobertura_parcial": false
-    },
-    "icon": {
-     "estratos": {
-      "madrugada": {
-       "n": 12,
-       "nota": 0.8145833333333333
-      },
-      "manha": {
-       "n": 38,
-       "nota": 0.8493421052631579
-      },
-      "tarde": {
-       "n": 153,
-       "nota": 0.6415141612200436
-      },
-      "noite": {
-       "n": 147,
-       "nota": 0.8379365079365079
-      }
-     },
-     "nota_estratos": 0.7858440269382607,
      "cobertura_parcial": false
     },
     "weatherapi": {
@@ -8330,6 +8244,50 @@
      "nota_estratos": 0.6820870886566008,
      "cobertura_parcial": false
     },
+    "ecmwf": {
+     "estratos": {
+      "madrugada": {
+       "n": 4,
+       "nota": 0.9425
+      },
+      "manha": {
+       "n": 42,
+       "nota": 0.7559920634920635
+      },
+      "tarde": {
+       "n": 162,
+       "nota": 0.6151543209876543
+      },
+      "noite": {
+       "n": 142,
+       "nota": 0.7809272300469483
+      }
+     },
+     "nota_estratos": 0.7736434036316665,
+     "cobertura_parcial": false
+    },
+    "weather.com": {
+     "estratos": {
+      "madrugada": {
+       "n": 4,
+       "nota": 0.9083333333333333
+      },
+      "manha": {
+       "n": 15,
+       "nota": 0.7175555555555556
+      },
+      "tarde": {
+       "n": 79,
+       "nota": 0.6346413502109705
+      },
+      "noite": {
+       "n": 65,
+       "nota": 0.881051282051282
+      }
+     },
+     "nota_estratos": 0.7853953802877853,
+     "cobertura_parcial": false
+    },
     "gem": {
      "estratos": {
       "madrugada": {
@@ -8350,6 +8308,28 @@
       }
      },
      "nota_estratos": 0.7710862189244039,
+     "cobertura_parcial": false
+    },
+    "yr.no": {
+     "estratos": {
+      "madrugada": {
+       "n": 9,
+       "nota": 0.9074074074074073
+      },
+      "manha": {
+       "n": 40,
+       "nota": 0.7806809696556412
+      },
+      "tarde": {
+       "n": 113,
+       "nota": 0.6924706138279276
+      },
+      "noite": {
+       "n": 108,
+       "nota": 0.9168151273302397
+      }
+     },
+     "nota_estratos": 0.824343529555304,
      "cobertura_parcial": false
     },
     "gfs": {
@@ -8374,70 +8354,52 @@
      "nota_estratos": 0.6802055564576267,
      "cobertura_parcial": false
     },
-    "ecmwf": {
+    "best_match": {
      "estratos": {
       "madrugada": {
        "n": 4,
-       "nota": 0.9425
+       "nota": 0.9008333333333334
       },
       "manha": {
        "n": 42,
-       "nota": 0.7559920634920635
+       "nota": 0.7599603174603174
       },
       "tarde": {
        "n": 162,
-       "nota": 0.6151543209876543
+       "nota": 0.6182407407407408
       },
       "noite": {
        "n": 142,
-       "nota": 0.7809272300469483
+       "nota": 0.8020539906103287
       }
      },
-     "nota_estratos": 0.7736434036316665,
+     "nota_estratos": 0.77027209553618,
      "cobertura_parcial": false
     },
-    "yr.no": {
+    "icon": {
      "estratos": {
       "madrugada": {
-       "n": 9,
-       "nota": 0.9074074074074073
+       "n": 12,
+       "nota": 0.8145833333333333
       },
       "manha": {
-       "n": 40,
-       "nota": 0.7806809696556412
+       "n": 38,
+       "nota": 0.8493421052631579
       },
       "tarde": {
-       "n": 113,
-       "nota": 0.6924706138279276
+       "n": 153,
+       "nota": 0.6415141612200436
       },
       "noite": {
-       "n": 108,
-       "nota": 0.9168151273302397
+       "n": 147,
+       "nota": 0.8379365079365079
       }
      },
-     "nota_estratos": 0.824343529555304,
+     "nota_estratos": 0.7858440269382607,
      "cobertura_parcial": false
     }
    },
    "sensacao": {
-    "weather.com": {
-     "estratos": {
-      "manha": {
-       "n": 14,
-       "nota": 0.42857142857142855
-      },
-      "tarde": {
-       "n": 53,
-       "nota": 0.7641509433962265
-      },
-      "noite": {
-       "n": 50,
-       "nota": 0.46
-      }
-     },
-     "nota_estratos": 0.5509074573225516,
-     "cobertura_parcial": true
-    },
     "best_match": {
      "estratos": {
       "manha": {
@@ -8455,28 +8417,6 @@
      },
      "nota_estratos": 0.5651561291739381,
      "cobertura_parcial": true
-    },
-    "openweather": {
-     "estratos": {
-      "madrugada": {
-       "n": 8,
-       "nota": 0.9375
-      },
-      "manha": {
-       "n": 43,
-       "nota": 0.3488372093023256
-      },
-      "tarde": {
-       "n": 55,
-       "nota": 0.7818181818181819
-      },
-      "noite": {
-       "n": 100,
-       "nota": 0.525
-      }
-     },
-     "nota_estratos": 0.6482888477801269,
-     "cobertura_parcial": false
     },
     "icon": {
      "estratos": {
@@ -8500,6 +8440,28 @@
      "nota_estratos": 0.6851033197831978,
      "cobertura_parcial": false
     },
+    "openweather": {
+     "estratos": {
+      "madrugada": {
+       "n": 8,
+       "nota": 0.9375
+      },
+      "manha": {
+       "n": 43,
+       "nota": 0.3488372093023256
+      },
+      "tarde": {
+       "n": 55,
+       "nota": 0.7818181818181819
+      },
+      "noite": {
+       "n": 100,
+       "nota": 0.525
+      }
+     },
+     "nota_estratos": 0.6482888477801269,
+     "cobertura_parcial": false
+    },
     "weatherapi": {
      "estratos": {
       "madrugada": {
@@ -8520,28 +8482,6 @@
       }
      },
      "nota_estratos": 0.7048833788163057,
-     "cobertura_parcial": false
-    },
-    "gfs": {
-     "estratos": {
-      "madrugada": {
-       "n": 4,
-       "nota": 1.0
-      },
-      "manha": {
-       "n": 39,
-       "nota": 0.3974358974358974
-      },
-      "tarde": {
-       "n": 108,
-       "nota": 0.7083333333333334
-      },
-      "noite": {
-       "n": 121,
-       "nota": 0.32644628099173556
-      }
-     },
-     "nota_estratos": 0.6080538779402416,
      "cobertura_parcial": false
     },
     "gem": {
@@ -8584,6 +8524,46 @@
      "nota_estratos": 0.5831192777361153,
      "cobertura_parcial": true
     },
+    "weather.com": {
+     "estratos": {
+      "manha": {
+       "n": 14,
+       "nota": 0.42857142857142855
+      },
+      "tarde": {
+       "n": 53,
+       "nota": 0.7641509433962265
+      },
+      "noite": {
+       "n": 50,
+       "nota": 0.46
+      }
+     },
+     "nota_estratos": 0.5509074573225516,
+     "cobertura_parcial": true
+    },
+    "gfs": {
+     "estratos": {
+      "madrugada": {
+       "n": 4,
+       "nota": 1.0
+      },
+      "manha": {
+       "n": 39,
+       "nota": 0.3974358974358974
+      },
+      "tarde": {
+       "n": 108,
+       "nota": 0.7083333333333334
+      },
+      "noite": {
+       "n": 121,
+       "nota": 0.32644628099173556
+      }
+     },
+     "nota_estratos": 0.6080538779402416,
+     "cobertura_parcial": false
+    },
     "yr.no": {
      "estratos": {
       "madrugada": {
@@ -8610,6 +8590,34 @@
   },
   "conquista": {
    "sensacao": {
+    "gem": {
+     "estratos": {
+      "manha": {
+       "n": 21,
+       "nota": 0.6904761904761905
+      },
+      "tarde": {
+       "n": 48,
+       "nota": 0.6041666666666666
+      }
+     },
+     "nota_estratos": 0.6473214285714286,
+     "cobertura_parcial": true
+    },
+    "best_match": {
+     "estratos": {
+      "manha": {
+       "n": 21,
+       "nota": 0.5238095238095238
+      },
+      "tarde": {
+       "n": 48,
+       "nota": 0.75
+      }
+     },
+     "nota_estratos": 0.6369047619047619,
+     "cobertura_parcial": true
+    },
     "openweather": {
      "estratos": {
       "manha": {
@@ -8642,20 +8650,6 @@
      "nota_estratos": 0.5126488095238095,
      "cobertura_parcial": true
     },
-    "gem": {
-     "estratos": {
-      "manha": {
-       "n": 21,
-       "nota": 0.6904761904761905
-      },
-      "tarde": {
-       "n": 48,
-       "nota": 0.6041666666666666
-      }
-     },
-     "nota_estratos": 0.6473214285714286,
-     "cobertura_parcial": true
-    },
     "weatherapi": {
      "estratos": {
       "manha": {
@@ -8668,6 +8662,20 @@
       }
      },
      "nota_estratos": 0.5751633986928104,
+     "cobertura_parcial": true
+    },
+    "yr.no": {
+     "estratos": {
+      "manha": {
+       "n": 19,
+       "nota": 0.5789473684210527
+      },
+      "tarde": {
+       "n": 44,
+       "nota": 0.7386363636363636
+      }
+     },
+     "nota_estratos": 0.6587918660287082,
      "cobertura_parcial": true
     },
     "gfs": {
@@ -8698,20 +8706,6 @@
      "nota_estratos": 0.6130952380952381,
      "cobertura_parcial": true
     },
-    "yr.no": {
-     "estratos": {
-      "manha": {
-       "n": 19,
-       "nota": 0.5789473684210527
-      },
-      "tarde": {
-       "n": 44,
-       "nota": 0.7386363636363636
-      }
-     },
-     "nota_estratos": 0.6587918660287082,
-     "cobertura_parcial": true
-    },
     "weather.com": {
      "estratos": {
       "manha": {
@@ -8725,121 +8719,9 @@
      },
      "nota_estratos": 0.4772727272727273,
      "cobertura_parcial": true
-    },
-    "best_match": {
-     "estratos": {
-      "manha": {
-       "n": 21,
-       "nota": 0.5238095238095238
-      },
-      "tarde": {
-       "n": 48,
-       "nota": 0.75
-      }
-     },
-     "nota_estratos": 0.6369047619047619,
-     "cobertura_parcial": true
     }
    },
    "chuva": {
-    "gem": {
-     "estratos": {
-      "manha": {
-       "n": 17,
-       "nota": 0.9665686274509803
-      },
-      "tarde": {
-       "n": 39,
-       "nota": 0.7805982905982907
-      }
-     },
-     "nota_estratos": 0.8735834590246354,
-     "cobertura_parcial": true
-    },
-    "weatherapi": {
-     "estratos": {
-      "manha": {
-       "n": 12,
-       "nota": 0.7022222222222223
-      },
-      "tarde": {
-       "n": 26,
-       "nota": 0.7871794871794873
-      }
-     },
-     "nota_estratos": 0.7447008547008548,
-     "cobertura_parcial": true
-    },
-    "gfs": {
-     "estratos": {
-      "manha": {
-       "n": 17,
-       "nota": 0.8548039215686274
-      },
-      "tarde": {
-       "n": 37,
-       "nota": 0.6681531531531532
-      }
-     },
-     "nota_estratos": 0.7614785373608903,
-     "cobertura_parcial": true
-    },
-    "ecmwf": {
-     "estratos": {
-      "manha": {
-       "n": 17,
-       "nota": 0.8985294117647059
-      },
-      "tarde": {
-       "n": 37,
-       "nota": 0.7164864864864865
-      }
-     },
-     "nota_estratos": 0.8075079491255962,
-     "cobertura_parcial": true
-    },
-    "yr.no": {
-     "estratos": {
-      "manha": {
-       "n": 14,
-       "nota": 0.926708442997265
-      },
-      "tarde": {
-       "n": 34,
-       "nota": 0.8213849018006629
-      }
-     },
-     "nota_estratos": 0.8740466723989639,
-     "cobertura_parcial": true
-    },
-    "weather.com": {
-     "estratos": {
-      "manha": {
-       "n": 3,
-       "nota": 0.9883333333333333
-      },
-      "tarde": {
-       "n": 9,
-       "nota": 0.8248148148148149
-      }
-     },
-     "nota_estratos": 0.9065740740740741,
-     "cobertura_parcial": true
-    },
-    "best_match": {
-     "estratos": {
-      "manha": {
-       "n": 17,
-       "nota": 0.8887254901960785
-      },
-      "tarde": {
-       "n": 37,
-       "nota": 0.711981981981982
-      }
-     },
-     "nota_estratos": 0.8003537360890303,
-     "cobertura_parcial": true
-    },
     "openweather": {
      "estratos": {
       "manha": {
@@ -8870,6 +8752,104 @@
       }
      },
      "nota_estratos": 0.8172787493375728,
+     "cobertura_parcial": true
+    },
+    "weatherapi": {
+     "estratos": {
+      "manha": {
+       "n": 12,
+       "nota": 0.7022222222222223
+      },
+      "tarde": {
+       "n": 26,
+       "nota": 0.7871794871794873
+      }
+     },
+     "nota_estratos": 0.7447008547008548,
+     "cobertura_parcial": true
+    },
+    "gfs": {
+     "estratos": {
+      "manha": {
+       "n": 17,
+       "nota": 0.8548039215686274
+      },
+      "tarde": {
+       "n": 37,
+       "nota": 0.6681531531531532
+      }
+     },
+     "nota_estratos": 0.7614785373608903,
+     "cobertura_parcial": true
+    },
+    "weather.com": {
+     "estratos": {
+      "manha": {
+       "n": 3,
+       "nota": 0.9883333333333333
+      },
+      "tarde": {
+       "n": 9,
+       "nota": 0.8248148148148149
+      }
+     },
+     "nota_estratos": 0.9065740740740741,
+     "cobertura_parcial": true
+    },
+    "yr.no": {
+     "estratos": {
+      "manha": {
+       "n": 14,
+       "nota": 0.926708442997265
+      },
+      "tarde": {
+       "n": 34,
+       "nota": 0.8213849018006629
+      }
+     },
+     "nota_estratos": 0.8740466723989639,
+     "cobertura_parcial": true
+    },
+    "ecmwf": {
+     "estratos": {
+      "manha": {
+       "n": 17,
+       "nota": 0.8985294117647059
+      },
+      "tarde": {
+       "n": 37,
+       "nota": 0.7164864864864865
+      }
+     },
+     "nota_estratos": 0.8075079491255962,
+     "cobertura_parcial": true
+    },
+    "gem": {
+     "estratos": {
+      "manha": {
+       "n": 17,
+       "nota": 0.9665686274509803
+      },
+      "tarde": {
+       "n": 39,
+       "nota": 0.7805982905982907
+      }
+     },
+     "nota_estratos": 0.8735834590246354,
+     "cobertura_parcial": true
+    },
+    "best_match": {
+     "estratos": {
+      "manha": {
+       "n": 17,
+       "nota": 0.8887254901960785
+      },
+      "tarde": {
+       "n": 37,
+       "nota": 0.711981981981982
+      }
+     },
+     "nota_estratos": 0.8003537360890303,
      "cobertura_parcial": true
     }
    }
@@ -11263,10 +11243,10 @@
  ],
  "relatos_resumo": {
   "centro": {
-   "n": 92,
+   "n": 93,
    "ultimo": "2026-12-26T15:38:00-03:00",
    "chuva": {
-    "sem_chuva": 65,
+    "sem_chuva": 66,
     "forte": 3,
     "fraca": 10,
     "chuva": 5,
@@ -11275,11 +11255,11 @@
    "ceu": {
     "nublado_sem_sol": 6,
     "aberto": 12,
-    "fechado": 28,
+    "fechado": 29,
     "nuvens": 12
    },
    "sensacao": {
-    "abafado": 16,
+    "abafado": 17,
     "mais quente, bermuda": 1,
     "muito quente": 5,
     "quente": 7,
@@ -11291,7 +11271,7 @@
     "muito abafado": 1
    },
    "por_dia": {
-    "2026-12-25": 17,
+    "2026-12-25": 18,
     "2026-12-11": 2,
     "2026-12-12": 23,
     "2026-12-13": 6,
@@ -11353,7 +11333,7 @@
  "relatos_contagem": [
   {
    "place": "centro",
-   "n": 92,
+   "n": 93,
    "ultimo": "2026-12-26T15:38:00-03:00"
   },
   {
